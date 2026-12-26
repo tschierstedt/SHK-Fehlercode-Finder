@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shk-fehlercode-finder-v5';
+const CACHE_NAME = 'shk-fehlercode-finder-v6';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
