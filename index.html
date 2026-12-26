@@ -94,12 +94,6 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           Online
         </span>
-        <button id="btn-open-settings" type="button" aria-label="Einstellungen" title="KI-API-Key &amp; Einstellungen" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-500/60 text-slate-300 hover:text-amber-400 flex items-center justify-center transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-        </button>
       </div>
     </div>
 
@@ -184,7 +178,7 @@
               <label for="input-code" class="block text-xs font-semibold text-amber-400 uppercase tracking-wide">
                 Fehlercode *
               </label>
-              <input id="input-code" type="text" required placeholder="z.B. F.28, 6A, EA, F4" class="w-full h-14 px-4 rounded-xl bg-slate-950 border-2 border-amber-500/60 text-amber-300 font-mono font-bold text-xl tracking-wider uppercase placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-400 transition" />
+              <input id="input-code" type="text" required placeholder="z.B. F.28, 6A, EA, F4, 128" class="w-full h-14 px-4 rounded-xl bg-slate-950 border-2 border-amber-500/60 text-amber-300 font-mono font-bold text-xl tracking-wider uppercase placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-400 transition" />
             </div>
 
             <div class="space-y-1.5">
@@ -206,7 +200,7 @@
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
             </svg>
-            <span>Fehlercode suchen &amp; Lösung anzeigen</span>
+            <span>Fehlercode suchen &amp; Prüfliste anzeigen</span>
           </button>
         </form>
       </div>
@@ -220,8 +214,8 @@
           </svg>
         </div>
         <div>
-          <p class="text-base font-bold text-white">Analysiere Fehlercode &amp; Messwerte...</p>
-          <p class="text-sm text-slate-400 mt-1">KI-Diagnose, Sollwerte &amp; Prüfschritte werden erstellt.</p>
+          <p class="text-base font-bold text-white">Erstelle Schritt-für-Schritt-Prüfliste...</p>
+          <p class="text-sm text-slate-400 mt-1">Richtwerte, Ursachen &amp; Prüfsteps werden zusammengestellt.</p>
         </div>
       </div>
 
@@ -313,11 +307,6 @@
               </h3>
               <div id="res-parts" class="flex flex-col sm:flex-row sm:flex-wrap gap-2"></div>
             </div>
-
-            <div id="res-sources-wrapper" class="hidden pt-4 border-t border-slate-800">
-              <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Quellen / Herstellerhinweise</h4>
-              <div id="res-sources" class="flex flex-wrap gap-2"></div>
-            </div>
           </div>
         </div>
 
@@ -401,44 +390,6 @@
 
   </main>
 
-  <!-- ==================== MODAL: EINSTELLUNGEN / GEMINI API-KEY ==================== -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl animate-fade-up">
-      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-          <h3 class="text-sm font-bold text-white uppercase tracking-wider">Einstellungen &amp; Gemini KI</h3>
-        </div>
-        <button id="btn-close-settings" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="p-5 space-y-4">
-        <div class="space-y-1.5">
-          <label for="input-api-key" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide">
-            Gemini API-Key (lokal auf diesem Gerät)
-          </label>
-          <input id="input-api-key" type="password" placeholder="Neuen API-Key hier einfügen..." class="w-full h-11 px-3.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <p class="text-[11px] text-slate-400 leading-relaxed">
-            Wird nur lokal in diesem Browser gespeichert und nicht in GitHub veröffentlicht.
-          </p>
-        </div>
-
-        <div class="flex gap-2 pt-1">
-          <button id="btn-reset-api-key" type="button" class="h-11 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold text-xs transition cursor-pointer">
-            Löschen
-          </button>
-          <button id="btn-save-api-key" type="button" class="flex-1 h-11 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer">
-            Speichern
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== MODAL: BARCODE / QR-SCANNER ==================== -->
   <div id="scanner-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl animate-fade-up">
@@ -513,18 +464,7 @@
     try { getAnalytics(app); } catch {}
     const db = getFirestore(app);
     const CASES_COLLECTION = 'shk_cases';
-
     const STORAGE_KEY = 'shk_error_code_finder_cases_v1';
-    const API_KEY_STORAGE = 'shk_gemini_api_key_v1';
-    const DEFAULT_API_KEY = "";
-
-    function getGeminiApiKey() {
-      try {
-        return (localStorage.getItem(API_KEY_STORAGE) || '').trim() || DEFAULT_API_KEY;
-      } catch {
-        return DEFAULT_API_KEY;
-      }
-    }
 
     let cases = [];
     let currentCase = null;
@@ -533,12 +473,6 @@
     let lastScannedCode = '';
 
     const cloudBadge = document.getElementById('cloud-badge');
-    const btnOpenSettings = document.getElementById('btn-open-settings');
-    const settingsModal = document.getElementById('settings-modal');
-    const btnCloseSettings = document.getElementById('btn-close-settings');
-    const inputApiKey = document.getElementById('input-api-key');
-    const btnSaveApiKey = document.getElementById('btn-save-api-key');
-    const btnResetApiKey = document.getElementById('btn-reset-api-key');
 
     function setCloudStatus(state, label) {
       if (!cloudBadge) return;
@@ -602,8 +536,6 @@
     const resCauses = document.getElementById('res-causes');
     const resSteps = document.getElementById('res-steps');
     const resParts = document.getElementById('res-parts');
-    const resSourcesWrapper = document.getElementById('res-sources-wrapper');
-    const resSources = document.getElementById('res-sources');
 
     const noteTextarea = document.getElementById('note-textarea');
     const noteHelpedCheckbox = document.getElementById('note-helped-checkbox');
@@ -628,6 +560,88 @@
     const scannerDecodedValue = document.getElementById('scanner-decoded-value');
     const btnScanUseSerial = document.getElementById('btn-scan-use-serial');
     const btnScanSearchPart = document.getElementById('btn-scan-search-part');
+
+    // Lokale SHK-Diagnose-Vorlagen (funktioniert immer & offline)
+    function buildLocalDiagnosis(manufacturer, model, code) {
+      const c = (code || '').toUpperCase().trim();
+      const dev = `${manufacturer}${model ? ' ' + model : ''}`;
+
+      // Zünd- / Flammenstörung (z.B. F.28, EA, 6A, E01, F4)
+      if (/^(F\.?28|F\.?29|EA|6A|E01|E02|F4|227|128)/i.test(c)) {
+        return {
+          title: `Zünd- / Flammenstörung (${c})`,
+          summary: `Bei ${dev} kam innerhalb der Sicherheitszeit keine stabile Flammenbildung bzw. kein gültiges Ionisationssignal zustande.`,
+          safety: 'Gasabsperreinrichtung prüfen, auf Gasgeruch achten und vor Arbeiten an Gasarmatur oder Zündelektrode spannungsfrei schalten sowie Dichtheitsprüfung durchführen.',
+          values: [
+            { label: 'Gas-Fließdruck Erdgas', value: '18–25 mbar', note: 'unter Volllast am Messstutzen' },
+            { label: 'Gas-Fließdruck Flüssiggas', value: '42–57 mbar', note: 'geräteabhängig (30/50 mbar)' },
+            { label: 'Ionisationsstrom', value: 'ca. 2–10 µA', note: 'stabiler Gleichstrom im Betrieb' }
+          ],
+          causes: [
+            'Zu geringer Gas-Fließdruck, geschlossener Gashahn oder Lufteinschluss nach Arbeiten',
+            'Verschmutzte, verzunderte oder falsch positionierte Ionisations-/Zündelektrode bzw. defekte Zündleitung',
+            'Kondensatablauf / Siphon verstopft oder Gasarmatur / Feuerungsautomat fehlerhaft'
+          ],
+          steps: [
+            'Gaszähler, Absperrhahn und Gas-Fließdruck messen (Richtwert Erdgas ca. 18–25 mbar unter Last; Ruhedruck prüfen).',
+            'Kondensatsiphon und Abgasführung auf Rückstau oder Verstopfung prüfen (Siphon ggf. mit Wasser füllen).',
+            'Zünd- und Ionisationselektrode auf Ruß/Zunder, Keramikrisse und Elektrodenabstand (meist ca. 3–5 mm) prüfen; Stecker und Masseverbindung kontrollieren.',
+            'Zündvorgang beobachten und Ionisationsstrom messen; nach Instandsetzung Entstörung starten und Dichtheit prüfen.'
+          ],
+          parts: ['Ionisationselektrode', 'Zündelektrode / Zündkabel', 'Siphon / Kondensatablauf', 'Gasarmatur']
+        };
+      }
+
+      // Wasserdruck / Strömung / Pumpe / Luft / Überhitzung
+      if (/^(F\.?22|F\.?23|F\.?20|F\.?75|06|A7|E9|F10)/i.test(c)) {
+        return {
+          title: `Druck-, Strömungs- oder Temperaturstörung (${c})`,
+          summary: `Bei ${dev} meldet die Regelung einen unzulässigen Anlagendruck, zu geringe Durchströmung oder ein Temperatur-/Luftproblem.`,
+          safety: 'Heißwasser und Dampf unter Druck vermeiden; Anlage vor dem Öffnen hydraulischer Bauteile abkühlen lassen und drucklos machen.',
+          values: [
+            { label: 'Anlagendruck kalt', value: '1,2–2,0 bar', note: 'je nach Gebäudehöhe (+0,3 bar Reserve)' },
+            { label: 'MAG-Vordruck (Stickstoff)', value: '0,75–1,2 bar', note: 'wasserseitig drucklos gemessen' },
+            { label: 'NTC-Fühler (25 °C)', value: 'ca. 10–12 kΩ', note: 'kennlinienabhängig' }
+          ],
+          causes: [
+            'Zu niedriger Heizungs-Wasserdruck oder defektes / falsch vorgespanntes Ausdehnungsgefäß (MAG)',
+            'Hängende oder blockierte Umwälzpumpe, geschlossene Ventile oder verstopfter Schmutzfänger/Wärmetauscher',
+            'Fühlerkontaktproblem (NTC) oder Luft im System'
+          ],
+          steps: [
+            'Anlagen-Fülldruck im Display/Manometer ablesen und ggf. auf ca. 1,5 bar (kalt) ergänzen; Entlüftung durchführen.',
+            'MAG-Vordruck prüfen (bei druckloser Wasserseite ca. 0,8–1,0 bar, je nach statischer Höhe).',
+            'Umwälzpumpe auf Anlauf, Blockade und Förderleistung prüfen; Schmutzfänger und Absperrventile kontrollieren.',
+            'Vorlauf-/Rücklauftemperatur sowie Fühlerwerte (NTC) und Steckverbindungen auf Plausibilität prüfen.'
+          ],
+          parts: ['Ausdehnungsgefäß (MAG)', 'Umwälzpumpe', 'NTC-Temperaturfühler', 'Drucksensor / Entlüfter']
+        };
+      }
+
+      // Standard-Schritt-für-Schritt-Prüfliste für jeden sonstigen Fehlercode
+      return {
+        title: `Diagnose-Prüfliste für Fehlercode ${c}`,
+        summary: `Systematische Kundendienst-Prüfliste für ${dev} bei Fehlercode "${c}".`,
+        safety: 'Vor Arbeiten an Gas-, Elektro- oder Wasserführenden Teilen spannungsfrei schalten bzw. absperren und Herstellervorgaben beachten.',
+        values: [
+          { label: 'Netzspannung', value: '230 V AC (±10%)', note: 'Phasenlage L/N bei vielen Geräten beachten' },
+          { label: 'Anlagendruck kalt', value: '1,2–2,0 bar', note: 'je nach Anlagenschema' },
+          { label: 'NTC-Fühler (25 °C)', value: 'ca. 10–12 kΩ', note: 'geräteabhängig' }
+        ],
+        causes: [
+          `Gerätespezifische Störmeldung "${c}" an Sensorik, Aktorik oder Regelung`,
+          'Lose Steckverbindungen, Feuchtigkeit oder Kontaktkorrosion an Platinen/Fühlern',
+          'Hydraulische, elektrische oder brennerseitige Folgestörung'
+        ],
+        steps: [
+          `Gerätedaten (Hersteller, Modell, Seriennummer) und genauen Fehlertext für "${c}" notieren und Fehlerhistorie auslesen.`,
+          'Sichtprüfung auf Wasserlecks, Feuchtigkeit, verschmorte Kontakte, feste Stecker und korrekte Netzspannung (230 V) durchführen.',
+          'Relevante Fühler, Pumpen, Ventile oder Sicherheitsketten auf Durchgang, Widerstand bzw. Sollwerte prüfen.',
+          'Entstörung testen, Probelauf durchführen und die Ursache sowie Lösung unten in den Team-Notizen dokumentieren.'
+        ],
+        parts: ['Fühler / Sensor', 'Steuerplatine / Relais', 'Pumpe / Ventil', 'Dichtungssatz']
+      };
+    }
 
     function updateNotePhotoPreview() {
       if (draftNotePhoto) {
@@ -796,117 +810,6 @@
       }
     }
 
-    async function fetchWithBackoff(url, options, maxRetries = 3) {
-      let delay = 1000;
-      for (let i = 0; i < maxRetries; i++) {
-        try {
-          const response = await fetch(url, options);
-          if (response.ok) return response;
-          if (response.status === 429 || response.status >= 500) {
-            await new Promise(res => setTimeout(res, delay));
-            delay *= 2;
-            continue;
-          }
-          return response;
-        } catch (err) {
-          if (i === maxRetries - 1) throw err;
-          await new Promise(res => setTimeout(res, delay));
-          delay *= 2;
-        }
-      }
-      throw new Error('Verbindung fehlgeschlagen');
-    }
-
-    async function callGeminiModel(modelName, apiKey, payload) {
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const response = await fetchWithBackoff(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      return response;
-    }
-
-    async function queryGeminiDiagnosis(manufacturer, model, serial, code) {
-      const apiKey = getGeminiApiKey();
-      if (!apiKey) {
-        const err = new Error('Kein Gemini API-Key hinterlegt. Bitte oben rechts über das Zahnrad eintragen.');
-        err.code = 'MISSING_KEY';
-        throw err;
-      }
-
-      const systemPrompt = `Du bist ein erfahrener SHK-Kundendiensttechniker und Meister.
-Antworte ausschließlich auf Deutsch in einem klaren, praxisnahen Ton für Anlagenmechaniker SHK im Einsatz.
-Nenne überall dort, wo es technisch sinnvoll ist, die konkreten Richt- und Messwerte (z.B. Gas-Ruhedruck und Fließdruck in mbar für Erdgas E/LL bzw. Flüssiggas, Ionisationsstrom in µA, NTC-Fühlerwerte in kΩ bei ~20-25 °C, Wasserdruck/Vordruck MAG in bar, CO2/O2-Werte oder Pumpenspannung).
-Gib NUR valides JSON ohne Markdown-Backticks zurück, exakt in dieser Struktur:
-{
-  "title": "Kurzer, prägnanter Titel des Fehlers",
-  "summary": "1-2 Sätze Bedeutung des Fehlers",
-  "safety": "Relevanter Sicherheitshinweis (Gas, Strom, Abgas, Wasser)",
-  "values": [
-    { "label": "z.B. Gas-Fließdruck (Erdgas E/LL)", "value": "18–25 mbar", "note": "unter Volllast am Messstutzen" },
-    { "label": "z.B. Ionisationsstrom", "value": "ca. 2–10 µA", "note": "Geräteabhängig" }
-  ],
-  "causes": ["Ursache 1", "Ursache 2", "Ursache 3"],
-  "steps": [
-    "Prüfschritt 1 mit konkretem Soll-/Richtwert (z.B. ...)",
-    "Prüfschritt 2 mit konkretem Soll-/Richtwert",
-    "Prüfschritt 3",
-    "Prüfschritt 4"
-  ],
-  "parts": ["Typisches Ersatzteil 1", "Typisches Ersatzteil 2"]
-}`;
-
-      const userQuery = `Erstelle eine SHK-Fehlerdiagnose inkl. konkreter Richt- und Messwerte für:
-Hersteller: ${manufacturer}
-Modell: ${model || 'nicht angegeben'}
-Seriennummer / Index: ${serial || 'nicht angegeben'}
-Fehlercode: ${code}`;
-
-      const payload = {
-        contents: [{ parts: [{ text: userQuery }] }],
-        tools: [{ "google_search": {} }],
-        systemInstruction: {
-          parts: [{ text: systemPrompt }]
-        }
-      };
-
-      const candidateModels = ['gemini-2.0-flash', 'gemini-1.5-flash'];
-      let response = null;
-      for (const m of candidateModels) {
-        response = await callGeminiModel(m, apiKey, payload);
-        if (response.status !== 404) break;
-      }
-
-      if (!response || !response.ok) {
-        const status = response ? response.status : 'unbekannt';
-        const err = new Error(`API-Status ${status} (Schlüssel/Modell oder HTTP-Referrer in Google Cloud prüfen).`);
-        err.code = 'API_HTTP_ERROR';
-        throw err;
-      }
-
-      const result = await response.json();
-      const candidate = result.candidates?.[0];
-      const text = candidate?.content?.parts?.[0]?.text;
-      if (!text) throw new Error('Leere Antwort von der KI erhalten.');
-
-      const cleaned = text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-      const jsonStart = cleaned.indexOf('{');
-      const jsonEnd = cleaned.lastIndexOf('}');
-      if (jsonStart === -1 || jsonEnd === -1) {
-        throw new Error('KI-Antwort enthält kein gültiges JSON.');
-      }
-      const parsed = JSON.parse(cleaned.slice(jsonStart, jsonEnd + 1));
-
-      let sources = [];
-      const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
-      sources = attributions
-        .map(a => ({ uri: a.web?.uri, title: a.web?.title }))
-        .filter(s => s.uri && s.title);
-
-      return { ...parsed, sources };
-    }
-
     function renderResult(item) {
       currentCase = item;
       draftNotePhoto = item.notePhoto || '';
@@ -940,7 +843,7 @@ Fehlercode: ${code}`;
       const serialText = item.serial ? ` (SN: ${item.serial})` : '';
       resDeviceLabel.textContent = `${item.manufacturer}${modelText}${serialText}`;
       resTitle.textContent = item.title || 'Fehlercode-Analyse';
-      resSourceBadge.textContent = item.source || 'Team-Datenbank';
+      resSourceBadge.textContent = item.source || 'Team-Prüfliste';
       resSummary.textContent = item.summary || '';
       resSafety.textContent = item.safety || 'Vor Arbeiten am Gerät die einschlägigen Sicherheitsregeln (Gas/Elektro/Abgas) beachten.';
 
@@ -1019,22 +922,6 @@ Fehlercode: ${code}`;
         chip.appendChild(actions);
         resParts.appendChild(chip);
       });
-
-      if (Array.isArray(item.sources) && item.sources.length > 0) {
-        resSourcesWrapper.classList.remove('hidden');
-        resSources.innerHTML = '';
-        item.sources.slice(0, 5).forEach(src => {
-          const a = document.createElement('a');
-          a.href = src.uri;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.className = 'text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 truncate max-w-xs transition';
-          a.textContent = src.title;
-          resSources.appendChild(a);
-        });
-      } else {
-        resSourcesWrapper.classList.add('hidden');
-      }
 
       noteTextarea.value = item.note || '';
       noteHelpedCheckbox.checked = Boolean(item.helped);
@@ -1146,45 +1033,6 @@ Fehlercode: ${code}`;
       });
     }
 
-    // Einstellungen Modal
-    btnOpenSettings.addEventListener('click', () => {
-      try {
-        inputApiKey.value = localStorage.getItem(API_KEY_STORAGE) || '';
-      } catch {
-        inputApiKey.value = '';
-      }
-      settingsModal.classList.remove('hidden');
-      inputApiKey.focus();
-    });
-
-    btnCloseSettings.addEventListener('click', () => {
-      settingsModal.classList.add('hidden');
-    });
-
-    btnSaveApiKey.addEventListener('click', () => {
-      try {
-        const val = inputApiKey.value.trim();
-        if (val) {
-          localStorage.setItem(API_KEY_STORAGE, val);
-          showToast('API-Key lokal auf diesem Gerät gespeichert.', 'success');
-        } else {
-          localStorage.removeItem(API_KEY_STORAGE);
-          showToast('Lokaler API-Key entfernt.', 'info');
-        }
-      } catch {
-        showToast('Speichern nicht möglich.', 'error');
-      }
-      settingsModal.classList.add('hidden');
-    });
-
-    btnResetApiKey.addEventListener('click', () => {
-      try {
-        localStorage.removeItem(API_KEY_STORAGE);
-      } catch {}
-      inputApiKey.value = '';
-      showToast('API-Key gelöscht.', 'info');
-    });
-
     tabSearch.addEventListener('click', () => switchTab('search'));
     tabHistory.addEventListener('click', () => switchTab('history'));
 
@@ -1248,77 +1096,34 @@ Fehlercode: ${code}`;
       btnSubmit.classList.add('opacity-70');
 
       try {
-        if (!navigator.onLine) {
-          const err = new Error('Keine Internetverbindung.');
-          err.code = 'OFFLINE';
-          throw err;
-        }
-        const aiData = await queryGeminiDiagnosis(manufacturer, model, serial, code);
+        const diag = buildLocalDiagnosis(manufacturer, model, code);
         const newCase = {
           id,
           manufacturer,
           model,
           serial,
           code,
-          title: aiData.title,
-          summary: aiData.summary,
-          safety: aiData.safety,
-          values: Array.isArray(aiData.values) ? aiData.values : [],
-          causes: aiData.causes || [],
-          steps: aiData.steps || [],
-          parts: aiData.parts || [],
-          sources: aiData.sources || [],
+          title: existing?.title || diag.title,
+          summary: existing?.summary || diag.summary,
+          safety: existing?.safety || diag.safety,
+          values: existing?.values?.length ? existing.values : diag.values,
+          causes: existing?.causes?.length ? existing.causes : diag.causes,
+          steps: existing?.steps?.length ? existing.steps : diag.steps,
+          parts: existing?.parts?.length ? existing.parts : diag.parts,
           note: existing ? existing.note : '',
           notePhoto: existing ? existing.notePhoto || '' : '',
           helped: existing ? existing.helped : false,
-          source: 'KI-Diagnose (Online)',
-          updatedAt: new Date().toISOString()
+          source: existing ? 'Team-Verlauf' : 'SHK-Prüfliste',
+          updatedAt: existing?.updatedAt || new Date().toISOString()
         };
 
         const idx = cases.findIndex(c => c.id === id);
-        if (idx >= 0) cases[idx] = newCase;
+        if (idx >= 0) cases[idx] = { ...cases[idx], ...newCase };
         else cases.unshift(newCase);
         saveCasesLocal();
         await syncCaseToCloud(newCase);
 
         renderResult(newCase);
-      } catch (err) {
-        if (existing) {
-          showToast('Gespeicherter Team-Eintrag wird angezeigt.', 'info');
-          renderResult({ ...existing, source: existing.source || 'Team-Verlauf' });
-        } else {
-          const isMissingKey = err?.code === 'MISSING_KEY';
-          const fallbackCase = {
-            id,
-            manufacturer,
-            model,
-            serial,
-            code,
-            title: isMissingKey ? 'Kein API-Key hinterlegt' : 'KI-Diagnose fehlgeschlagen',
-            summary: `Fehlercode "${code}" für ${manufacturer} ${model}: ${err.message || 'Keine Verbindung'}. Du kannst unten eine eigene Team-Notiz speichern.`,
-            safety: 'Vor Arbeiten an Gas-, Elektro- oder Abgasanlagen unbedingt die Hersteller-Sicherheitsvorschriften beachten.',
-            values: [],
-            causes: [
-              isMissingKey
-                ? 'Kein Gemini API-Key im Browser gespeichert'
-                : 'API-Anfrage abgelehnt oder keine Verbindung',
-              'Noch kein Team-Eintrag vorhanden'
-            ],
-            steps: [
-              'Oben rechts über das Zahnrad einen gültigen Gemini API-Key speichern.',
-              'Prüfen, ob der Key in Google AI Studio / Google Cloud gültig und nicht blockiert ist.',
-              'Lösung nach Behebung unten als Team-Notiz für das nächste Mal speichern.'
-            ],
-            parts: [],
-            note: '',
-            notePhoto: '',
-            helped: false,
-            source: 'Vorlage',
-            updatedAt: new Date().toISOString()
-          };
-          renderResult(fallbackCase);
-          showToast(err.message || 'Vorlage geladen.', 'info');
-        }
       } finally {
         btnSubmit.disabled = false;
         btnSubmit.classList.remove('opacity-70');
