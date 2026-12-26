@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SHK Fehlercode-Finder</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="manifest" href="/SHK-Fehlercode-Finder/manifest.json" />
+  <link rel="apple-touch-icon" href="/SHK-Fehlercode-Finder/icon-512.png" />
   <meta name="theme-color" content="#090d14" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -94,6 +94,12 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           Online
         </span>
+        <button id="btn-open-settings" type="button" aria-label="Einstellungen" title="KI-API-Key &amp; Einstellungen" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-500/60 text-slate-300 hover:text-amber-400 flex items-center justify-center transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -381,6 +387,44 @@
 
   </main>
 
+  <!-- ==================== MODAL: EINSTELLUNGEN / GEMINI API-KEY ==================== -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl animate-fade-up">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider">Einstellungen &amp; Gemini KI</h3>
+        </div>
+        <button id="btn-close-settings" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="space-y-1.5">
+          <label for="input-api-key" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide">
+            Gemini API-Key
+          </label>
+          <input id="input-api-key" type="password" placeholder="API-Key einfügen (optional bei Standard-Key)" class="w-full h-11 px-3.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Wird lokal auf diesem Gerät gespeichert. Lässt du das Feld leer, wird der hinterlegte Standard-Key verwendet.
+          </p>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button id="btn-reset-api-key" type="button" class="h-11 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold text-xs transition cursor-pointer">
+            Standard nutzen
+          </button>
+          <button id="btn-save-api-key" type="button" class="flex-1 h-11 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer">
+            Speichern
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: BARCODE / QR-SCANNER ==================== -->
   <div id="scanner-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl animate-fade-up">
@@ -526,7 +570,17 @@
     const CASES_COLLECTION = 'shk_cases';
 
     const STORAGE_KEY = 'shk_error_code_finder_cases_v1';
-    const apiKey = "";
+    const API_KEY_STORAGE = 'shk_gemini_api_key_v1';
+    const DEFAULT_API_KEY = "AQ.Ab8RN6KAKxChWcxJCCIkPe0yQOqR9SgzttF34nzDFNB_a9qBYw";
+
+    function getGeminiApiKey() {
+      try {
+        const custom = (localStorage.getItem(API_KEY_STORAGE) || '').trim();
+        return custom || DEFAULT_API_KEY;
+      } catch {
+        return DEFAULT_API_KEY;
+      }
+    }
 
     let cases = [];
     let currentCase = null;
@@ -535,6 +589,12 @@
     let lastPartRecognition = null;
 
     const cloudBadge = document.getElementById('cloud-badge');
+    const btnOpenSettings = document.getElementById('btn-open-settings');
+    const settingsModal = document.getElementById('settings-modal');
+    const btnCloseSettings = document.getElementById('btn-close-settings');
+    const inputApiKey = document.getElementById('input-api-key');
+    const btnSaveApiKey = document.getElementById('btn-save-api-key');
+    const btnResetApiKey = document.getElementById('btn-reset-api-key');
 
     function setCloudStatus(state, label) {
       if (!cloudBadge) return;
@@ -779,6 +839,7 @@
     }
 
     async function queryGeminiDiagnosis(manufacturer, model, serial, code) {
+      const apiKey = getGeminiApiKey();
       if (!apiKey) {
         throw new Error('Kein Gemini API-Key hinterlegt.');
       }
@@ -811,7 +872,7 @@ Modell: ${model || 'nicht angegeben'}
 Seriennummer / Index: ${serial || 'nicht angegeben'}
 Fehlercode: ${code}`;
 
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
 
       const payload = {
         contents: [{ parts: [{ text: userQuery }] }],
@@ -1075,6 +1136,45 @@ Fehlercode: ${code}`;
       });
     }
 
+    // Einstellungen Modal
+    btnOpenSettings.addEventListener('click', () => {
+      try {
+        inputApiKey.value = localStorage.getItem(API_KEY_STORAGE) || '';
+      } catch {
+        inputApiKey.value = '';
+      }
+      settingsModal.classList.remove('hidden');
+      inputApiKey.focus();
+    });
+
+    btnCloseSettings.addEventListener('click', () => {
+      settingsModal.classList.add('hidden');
+    });
+
+    btnSaveApiKey.addEventListener('click', () => {
+      try {
+        const val = inputApiKey.value.trim();
+        if (val) {
+          localStorage.setItem(API_KEY_STORAGE, val);
+          showToast('Eigener Gemini API-Key gespeichert.', 'success');
+        } else {
+          localStorage.removeItem(API_KEY_STORAGE);
+          showToast('Standard-Key aktiv.', 'info');
+        }
+      } catch {
+        showToast('Speichern nicht möglich.', 'error');
+      }
+      settingsModal.classList.add('hidden');
+    });
+
+    btnResetApiKey.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(API_KEY_STORAGE);
+      } catch {}
+      inputApiKey.value = '';
+      showToast('Standard-Key wiederhergestellt.', 'info');
+    });
+
     tabSearch.addEventListener('click', () => switchTab('search'));
     tabHistory.addEventListener('click', () => switchTab('history'));
 
@@ -1158,13 +1258,13 @@ Fehlercode: ${code}`;
             model,
             serial,
             code,
-            title: apiKey ? 'Offline / Keine Live-Verbindung zur KI' : 'Neuer Team-Eintrag',
-            summary: `Fehlercode "${code}" für ${manufacturer} ${model}. ${apiKey ? 'Gerade nicht online abrufbar.' : 'Trage unten deine Lösung oder Praxistipps für das Team ein.'}`,
+            title: 'Offline / Keine Live-Verbindung zur KI',
+            summary: `Fehlercode "${code}" für ${manufacturer} ${model} konnte gerade nicht online abgerufen werden. Du kannst trotzdem eine eigene Team-Notiz speichern.`,
             safety: 'Vor Arbeiten an Gas-, Elektro- oder Abgasanlagen unbedingt die Hersteller-Sicherheitsvorschriften beachten.',
             values: [],
             causes: [
-              apiKey ? 'Keine Internetverbindung im Heizungsraum' : 'Noch kein Eintrag in der Team-Datenbank',
-              'API-Abfrage nicht aktiv'
+              'Keine Internetverbindung im Heizungsraum',
+              'KI-Abfrage vorübergehend nicht erreichbar'
             ],
             steps: [
               'Im Verlauf prüfen, ob das Team diesen Fehlercode bereits dokumentiert hat.',
@@ -1174,11 +1274,11 @@ Fehlercode: ${code}`;
             parts: [],
             note: '',
             helped: false,
-            source: 'Team-Vorlage',
+            source: 'Offline-Fallback',
             updatedAt: new Date().toISOString()
           };
           renderResult(fallbackCase);
-          showToast('Vorlage geladen – bereit für Team-Notiz.', 'info');
+          showToast('Keine KI-Verbindung – Offline-Vorlage geladen.', 'info');
         }
       } finally {
         btnSubmit.disabled = false;
@@ -1405,8 +1505,9 @@ Fehlercode: ${code}`;
         if (!navigator.onLine) {
           throw new Error('Keine Internetverbindung – KI-Erkennung benötigt Netz.');
         }
+        const apiKey = getGeminiApiKey();
         if (!apiKey) {
-          throw new Error('Für die Foto-KI bitte oben in der index.html deinen Gemini API-Key bei "const apiKey" eintragen.');
+          throw new Error('Kein Gemini API-Key hinterlegt.');
         }
 
         const activeMfg = getActiveManufacturer();
@@ -1419,7 +1520,7 @@ Fehlercode: ${code}`;
           parts.push({ inlineData: { mimeType, data: base64Data } });
         }
 
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
         const response = await fetchWithBackoff(apiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1501,7 +1602,7 @@ Fehlercode: ${code}`;
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('/SHK-Fehlercode-Finder/sw.js').catch(() => {});
       });
     }
 
