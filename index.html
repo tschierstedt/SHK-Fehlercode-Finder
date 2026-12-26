@@ -520,8 +520,7 @@
 
     function getGeminiApiKey() {
       try {
-        const custom = (localStorage.getItem(API_KEY_STORAGE) || '').trim();
-        return custom || DEFAULT_API_KEY;
+        return (localStorage.getItem(API_KEY_STORAGE) || '').trim() || DEFAULT_API_KEY;
       } catch {
         return DEFAULT_API_KEY;
       }
@@ -818,10 +817,22 @@
       throw new Error('Verbindung fehlgeschlagen');
     }
 
+    async function callGeminiModel(modelName, apiKey, payload) {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const response = await fetchWithBackoff(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      return response;
+    }
+
     async function queryGeminiDiagnosis(manufacturer, model, serial, code) {
       const apiKey = getGeminiApiKey();
       if (!apiKey) {
-        throw new Error('Kein Gemini API-Key hinterlegt. Bitte oben rechts über das Zahnrad eintragen.');
+        const err = new Error('Kein Gemini API-Key hinterlegt. Bitte oben rechts über das Zahnrad eintragen.');
+        err.code = 'MISSING_KEY';
+        throw err;
       }
 
       const systemPrompt = `Du bist ein erfahrener SHK-Kundendiensttechniker und Meister.
@@ -852,8 +863,6 @@ Modell: ${model || 'nicht angegeben'}
 Seriennummer / Index: ${serial || 'nicht angegeben'}
 Fehlercode: ${code}`;
 
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-
       const payload = {
         contents: [{ parts: [{ text: userQuery }] }],
         tools: [{ "google_search": {} }],
@@ -862,14 +871,18 @@ Fehlercode: ${code}`;
         }
       };
 
-      const response = await fetchWithBackoff(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+      const candidateModels = ['gemini-2.0-flash', 'gemini-1.5-flash'];
+      let response = null;
+      for (const m of candidateModels) {
+        response = await callGeminiModel(m, apiKey, payload);
+        if (response.status !== 404) break;
+      }
 
-      if (!response.ok) {
-        throw new Error(`API-Status ${response.status}`);
+      if (!response || !response.ok) {
+        const status = response ? response.status : 'unbekannt';
+        const err = new Error(`API-Status ${status} (Schlüssel/Modell oder HTTP-Referrer in Google Cloud prüfen).`);
+        err.code = 'API_HTTP_ERROR';
+        throw err;
       }
 
       const result = await response.json();
@@ -1236,7 +1249,9 @@ Fehlercode: ${code}`;
 
       try {
         if (!navigator.onLine) {
-          throw new Error('Offline');
+          const err = new Error('Keine Internetverbindung.');
+          err.code = 'OFFLINE';
+          throw err;
         }
         const aiData = await queryGeminiDiagnosis(manufacturer, model, serial, code);
         const newCase = {
@@ -1272,34 +1287,37 @@ Fehlercode: ${code}`;
           showToast('Gespeicherter Team-Eintrag wird angezeigt.', 'info');
           renderResult({ ...existing, source: existing.source || 'Team-Verlauf' });
         } else {
+          const isMissingKey = err?.code === 'MISSING_KEY';
           const fallbackCase = {
             id,
             manufacturer,
             model,
             serial,
             code,
-            title: 'Offline / Kein API-Key hinterlegt',
-            summary: `Fehlercode "${code}" für ${manufacturer} ${model} konnte nicht live abgefragt werden (${err.message || 'keine Verbindung'}). Du kannst unten eine eigene Team-Notiz speichern.`,
+            title: isMissingKey ? 'Kein API-Key hinterlegt' : 'KI-Diagnose fehlgeschlagen',
+            summary: `Fehlercode "${code}" für ${manufacturer} ${model}: ${err.message || 'Keine Verbindung'}. Du kannst unten eine eigene Team-Notiz speichern.`,
             safety: 'Vor Arbeiten an Gas-, Elektro- oder Abgasanlagen unbedingt die Hersteller-Sicherheitsvorschriften beachten.',
             values: [],
             causes: [
-              'Kein API-Key über das Zahnrad hinterlegt oder keine Internetverbindung',
+              isMissingKey
+                ? 'Kein Gemini API-Key im Browser gespeichert'
+                : 'API-Anfrage abgelehnt oder keine Verbindung',
               'Noch kein Team-Eintrag vorhanden'
             ],
             steps: [
-              'Oben rechts über das Zahnrad einen gültigen Gemini API-Key speichern (falls noch nicht geschehen).',
-              'Im Verlauf prüfen, ob das Team diesen Fehlercode bereits dokumentiert hat.',
+              'Oben rechts über das Zahnrad einen gültigen Gemini API-Key speichern.',
+              'Prüfen, ob der Key in Google AI Studio / Google Cloud gültig und nicht blockiert ist.',
               'Lösung nach Behebung unten als Team-Notiz für das nächste Mal speichern.'
             ],
             parts: [],
             note: '',
             notePhoto: '',
             helped: false,
-            source: 'Offline / Vorlage',
+            source: 'Vorlage',
             updatedAt: new Date().toISOString()
           };
           renderResult(fallbackCase);
-          showToast(err.message || 'Offline-Vorlage geladen.', 'info');
+          showToast(err.message || 'Vorlage geladen.', 'info');
         }
       } finally {
         btnSubmit.disabled = false;
