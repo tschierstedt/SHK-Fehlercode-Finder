@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SHK Fehlercode-Finder</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-512.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
   <meta name="theme-color" content="#090d14" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -510,7 +510,6 @@
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-    // Deine Firebase-Konfiguration
     const firebaseConfig = {
       apiKey: "AIzaSyCPbJ9bIEoPRYrNJQaAAuTFv8plGKBxkm4",
       authDomain: "shk-fehlercode-finder.firebaseapp.com",
@@ -527,7 +526,7 @@
     const CASES_COLLECTION = 'shk_cases';
 
     const STORAGE_KEY = 'shk_error_code_finder_cases_v1';
-    const apiKey = ""; // Optional: Gemini API-Key für Live-KI-Diagnose außerhalb von Canvas eintragen
+    const apiKey = "";
 
     let cases = [];
     let currentCase = null;
@@ -1499,6 +1498,12 @@ Fehlercode: ${code}`;
       }
       closePartModal();
     });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
 
     window.addEventListener('online', updateNetworkStatus);
     window.addEventListener('offline', updateNetworkStatus);
