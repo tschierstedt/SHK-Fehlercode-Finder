@@ -125,23 +125,14 @@
     <!-- ==================== VIEW 1: SUCHE & DIAGNOSE ==================== -->
     <section id="view-search" class="space-y-5">
 
-      <!-- Schnellaktionen-Leiste -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <button id="btn-open-scanner-top" type="button" class="h-12 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-sky-500/60 text-sky-300 font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg transition cursor-pointer">
+      <!-- Schnellaktion Scanner -->
+      <div>
+        <button id="btn-open-scanner-top" type="button" class="w-full h-12 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-sky-500/60 text-sky-300 font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg transition cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10" />
           </svg>
           <span>Code scannen (QR / Barcode)</span>
         </button>
-
-        <label for="input-part-photo" class="h-12 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-500/60 text-amber-300 font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-          <span>Ersatzteil-Foto erkennen (KI)</span>
-          <input id="input-part-photo" type="file" accept="image/*" capture="environment" class="hidden" />
-        </label>
       </div>
 
       <!-- Suchformular Card -->
@@ -250,6 +241,7 @@
                 <span id="banner-helped-tag" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500 text-slate-950">✓ Hat geholfen</span>
               </div>
               <p id="banner-note-preview" class="text-sm text-emerald-100 mt-1.5 whitespace-pre-line"></p>
+              <img id="banner-note-photo" src="" alt="Gespeichertes Notiz-Foto" class="hidden mt-3 max-h-48 rounded-xl border border-emerald-500/30 object-contain bg-slate-950" />
             </div>
           </div>
         </div>
@@ -329,13 +321,14 @@
           </div>
         </div>
 
+        <!-- Team-Notizen inkl. Foto-Funktion -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm sm:text-base font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
               </svg>
-              Eigene Team-Notizen / Praxistipps
+              Eigene Team-Notizen &amp; Praxistipps
             </h3>
             <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-emerald-500/60 transition">
               <input id="note-helped-checkbox" type="checkbox" class="w-4 h-4 accent-emerald-500 rounded" />
@@ -344,8 +337,29 @@
           </div>
 
           <textarea id="note-textarea" rows="3" placeholder="z.B. Bei Kunde Müller war der Stecker der Gasarmatur korrodiert – gereinigt, danach lief sie sofort wieder..." class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"></textarea>
-          <div class="flex justify-end">
-            <button id="btn-save-note" type="button" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-lg shadow-emerald-950/50 transition cursor-pointer">
+
+          <!-- Foto-Vorschau & Upload bei Notiz -->
+          <div id="note-photo-preview-wrap" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-amber-300 uppercase tracking-wider">Foto zur Notiz</span>
+              <button id="btn-remove-note-photo" type="button" class="text-xs font-semibold text-rose-400 hover:text-rose-300 px-2 py-1 rounded-lg hover:bg-slate-900 transition cursor-pointer">
+                Foto entfernen
+              </button>
+            </div>
+            <img id="note-photo-preview-img" src="" alt="Notiz-Foto Vorschau" class="max-h-52 w-auto rounded-lg object-contain bg-slate-900" />
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <label for="input-note-photo" class="h-11 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-amber-500/60 text-amber-300 font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Foto hinzufügen</span>
+              <input id="input-note-photo" type="file" accept="image/*" capture="environment" class="hidden" />
+            </label>
+
+            <button id="btn-save-note" type="button" class="h-11 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-lg shadow-emerald-950/50 transition cursor-pointer">
               Notiz speichern (Cloud + Offline)
             </button>
           </div>
@@ -405,17 +419,17 @@
       <div class="p-5 space-y-4">
         <div class="space-y-1.5">
           <label for="input-api-key" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide">
-            Gemini API-Key
+            Gemini API-Key (lokal auf diesem Gerät)
           </label>
-          <input id="input-api-key" type="password" placeholder="API-Key einfügen (optional bei Standard-Key)" class="w-full h-11 px-3.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <input id="input-api-key" type="password" placeholder="Neuen API-Key hier einfügen..." class="w-full h-11 px-3.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
           <p class="text-[11px] text-slate-400 leading-relaxed">
-            Wird lokal auf diesem Gerät gespeichert. Lässt du das Feld leer, wird der hinterlegte Standard-Key verwendet.
+            Wird nur lokal in diesem Browser gespeichert und nicht in GitHub veröffentlicht.
           </p>
         </div>
 
         <div class="flex gap-2 pt-1">
           <button id="btn-reset-api-key" type="button" class="h-11 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold text-xs transition cursor-pointer">
-            Standard nutzen
+            Löschen
           </button>
           <button id="btn-save-api-key" type="button" class="flex-1 h-11 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer">
             Speichern
@@ -461,9 +475,6 @@
             <button id="btn-scan-search-part" type="button" class="w-full h-11 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition cursor-pointer">
               Ersatzteil online suchen
             </button>
-            <button id="btn-scan-ai-identify" type="button" class="w-full h-11 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-sm transition cursor-pointer">
-              Per KI identifizieren
-            </button>
           </div>
         </div>
 
@@ -472,72 +483,6 @@
             Abbrechen
           </button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: KI-ERSATZTEIL-ERKENNUNG ==================== -->
-  <div id="part-ai-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-lg max-h-[90vh] bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl flex flex-col animate-fade-up">
-      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-          <h3 class="text-sm font-bold text-white uppercase tracking-wider">KI-Ersatzteil-Erkennung</h3>
-        </div>
-        <button id="btn-close-part-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="p-5 overflow-y-auto space-y-4">
-        <div id="part-preview-wrap" class="hidden rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center max-h-52">
-          <img id="part-preview-img" src="" alt="Ersatzteil-Vorschau" class="max-h-52 w-auto object-contain" />
-        </div>
-
-        <div id="part-ai-loading" class="hidden py-8 text-center space-y-3">
-          <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30">
-            <svg class="w-6 h-6 text-amber-400 animate-spin" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-            </svg>
-          </div>
-          <p class="text-sm font-semibold text-white">Analysiere Ersatzteil / Code...</p>
-          <p class="text-xs text-slate-400">Suche Bauteilbezeichnung, Teilenummern und Einbauort.</p>
-        </div>
-
-        <div id="part-ai-result" class="hidden space-y-4">
-          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2">
-            <p id="part-ai-manufacturer" class="text-xs font-semibold text-sky-400 uppercase tracking-wider"></p>
-            <h4 id="part-ai-name" class="text-lg font-extrabold text-white"></h4>
-            <p id="part-ai-description" class="text-sm text-slate-300 leading-relaxed"></p>
-          </div>
-
-          <div id="part-ai-numbers-wrap" class="hidden space-y-1.5">
-            <p class="text-xs font-bold text-amber-400 uppercase tracking-wider">Ablesbare Teilenummern / Codes</p>
-            <div id="part-ai-numbers" class="flex flex-wrap gap-2"></div>
-          </div>
-
-          <div class="space-y-1.5">
-            <p class="text-xs font-bold text-sky-400 uppercase tracking-wider">Typische Einbauorte &amp; Fehlerbilder</p>
-            <p id="part-ai-usage" class="text-sm text-slate-200 bg-slate-950 border border-slate-800 rounded-xl p-3 leading-relaxed"></p>
-          </div>
-
-          <div class="flex flex-col sm:flex-row gap-2 pt-2">
-            <a id="part-ai-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 h-11 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
-              <span>Ersatzteil online suchen</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
-            <button id="btn-part-to-note" type="button" class="flex-1 h-11 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-sm transition cursor-pointer">
-              In Team-Notiz übernehmen
-            </button>
-          </div>
-        </div>
-
-        <div id="part-ai-error" class="hidden bg-rose-950/60 border border-rose-500/50 rounded-xl p-4 text-sm text-rose-200"></div>
       </div>
     </div>
   </div>
@@ -571,7 +516,7 @@
 
     const STORAGE_KEY = 'shk_error_code_finder_cases_v1';
     const API_KEY_STORAGE = 'shk_gemini_api_key_v1';
-    const DEFAULT_API_KEY = "AQ.Ab8RN6JVGJApdd9EEIGc7NX5NEUBfWL-bpvhWaXkWyRDkvpO6w";
+    const DEFAULT_API_KEY = "";
 
     function getGeminiApiKey() {
       try {
@@ -584,9 +529,9 @@
 
     let cases = [];
     let currentCase = null;
+    let draftNotePhoto = '';
     let html5QrScanner = null;
     let lastScannedCode = '';
-    let lastPartRecognition = null;
 
     const cloudBadge = document.getElementById('cloud-badge');
     const btnOpenSettings = document.getElementById('btn-open-settings');
@@ -645,6 +590,7 @@
     const existingNotesBanner = document.getElementById('existing-notes-banner');
     const bannerHelpedTag = document.getElementById('banner-helped-tag');
     const bannerNotePreview = document.getElementById('banner-note-preview');
+    const bannerNotePhoto = document.getElementById('banner-note-photo');
 
     const resCodeBadge = document.getElementById('res-code-badge');
     const resDeviceLabel = document.getElementById('res-device-label');
@@ -662,6 +608,10 @@
 
     const noteTextarea = document.getElementById('note-textarea');
     const noteHelpedCheckbox = document.getElementById('note-helped-checkbox');
+    const inputNotePhoto = document.getElementById('input-note-photo');
+    const notePhotoPreviewWrap = document.getElementById('note-photo-preview-wrap');
+    const notePhotoPreviewImg = document.getElementById('note-photo-preview-img');
+    const btnRemoveNotePhoto = document.getElementById('btn-remove-note-photo');
     const btnSaveNote = document.getElementById('btn-save-note');
 
     const historyFilter = document.getElementById('history-filter');
@@ -679,24 +629,42 @@
     const scannerDecodedValue = document.getElementById('scanner-decoded-value');
     const btnScanUseSerial = document.getElementById('btn-scan-use-serial');
     const btnScanSearchPart = document.getElementById('btn-scan-search-part');
-    const btnScanAiIdentify = document.getElementById('btn-scan-ai-identify');
 
-    const inputPartPhoto = document.getElementById('input-part-photo');
-    const partAiModal = document.getElementById('part-ai-modal');
-    const btnClosePartModal = document.getElementById('btn-close-part-modal');
-    const partPreviewWrap = document.getElementById('part-preview-wrap');
-    const partPreviewImg = document.getElementById('part-preview-img');
-    const partAiLoading = document.getElementById('part-ai-loading');
-    const partAiResult = document.getElementById('part-ai-result');
-    const partAiError = document.getElementById('part-ai-error');
-    const partAiManufacturer = document.getElementById('part-ai-manufacturer');
-    const partAiName = document.getElementById('part-ai-name');
-    const partAiDescription = document.getElementById('part-ai-description');
-    const partAiNumbersWrap = document.getElementById('part-ai-numbers-wrap');
-    const partAiNumbers = document.getElementById('part-ai-numbers');
-    const partAiUsage = document.getElementById('part-ai-usage');
-    const partAiLink = document.getElementById('part-ai-link');
-    const btnPartToNote = document.getElementById('btn-part-to-note');
+    function updateNotePhotoPreview() {
+      if (draftNotePhoto) {
+        notePhotoPreviewImg.src = draftNotePhoto;
+        notePhotoPreviewWrap.classList.remove('hidden');
+      } else {
+        notePhotoPreviewImg.src = '';
+        notePhotoPreviewWrap.classList.add('hidden');
+      }
+    }
+
+    function compressPhotoFile(file, maxWidth = 1024, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              reject(new Error('Canvas nicht verfügbar'));
+              return;
+            }
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('Bild konnte nicht geladen werden'));
+          img.src = ev.target?.result || '';
+        };
+        reader.onerror = () => reject(new Error('Datei konnte nicht gelesen werden'));
+        reader.readAsDataURL(file);
+      });
+    }
 
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
@@ -749,8 +717,9 @@
     async function syncCaseToCloud(item) {
       try {
         if (!navigator.onLine) return false;
+        const { notePhoto, ...cloudPayload } = item;
         const ref = doc(db, CASES_COLLECTION, item.id);
-        await setDoc(ref, { ...item, updatedAt: item.updatedAt || new Date().toISOString() }, { merge: true });
+        await setDoc(ref, { ...cloudPayload, hasNotePhoto: Boolean(notePhoto), updatedAt: item.updatedAt || new Date().toISOString() }, { merge: true });
         return true;
       } catch (e) {
         console.warn('Firestore Sync fehlgeschlagen:', e);
@@ -764,11 +733,22 @@
         onSnapshot(
           colRef,
           (snapshot) => {
+            const localById = new Map(cases.map(c => [c.id, c]));
             const remoteCases = [];
             snapshot.forEach((docSnap) => {
               const data = docSnap.data();
               if (data && data.code && data.manufacturer) {
-                remoteCases.push({ ...data, id: docSnap.id });
+                const prev = localById.get(docSnap.id);
+                remoteCases.push({
+                  ...data,
+                  id: docSnap.id,
+                  notePhoto: prev?.notePhoto || data.notePhoto || ''
+                });
+              }
+            });
+            localById.forEach((localItem, id) => {
+              if (!remoteCases.some(r => r.id === id)) {
+                remoteCases.push(localItem);
               }
             });
             cases = remoteCases;
@@ -841,7 +821,7 @@
     async function queryGeminiDiagnosis(manufacturer, model, serial, code) {
       const apiKey = getGeminiApiKey();
       if (!apiKey) {
-        throw new Error('Kein Gemini API-Key hinterlegt.');
+        throw new Error('Kein Gemini API-Key hinterlegt. Bitte oben rechts über das Zahnrad eintragen.');
       }
 
       const systemPrompt = `Du bist ein erfahrener SHK-Kundendiensttechniker und Meister.
@@ -916,17 +896,30 @@ Fehlercode: ${code}`;
 
     function renderResult(item) {
       currentCase = item;
+      draftNotePhoto = item.notePhoto || '';
+      updateNotePhotoPreview();
 
-      if (item.note && item.note.trim().length > 0) {
+      const hasNote = Boolean(item.note && item.note.trim().length > 0);
+      const hasPhoto = Boolean(item.notePhoto);
+
+      if (hasNote || hasPhoto) {
         existingNotesBanner.classList.remove('hidden');
-        bannerNotePreview.textContent = item.note;
+        bannerNotePreview.textContent = item.note || '(Foto angehängt)';
         if (item.helped) {
           bannerHelpedTag.classList.remove('hidden');
         } else {
           bannerHelpedTag.classList.add('hidden');
         }
+        if (hasPhoto) {
+          bannerNotePhoto.src = item.notePhoto;
+          bannerNotePhoto.classList.remove('hidden');
+        } else {
+          bannerNotePhoto.src = '';
+          bannerNotePhoto.classList.add('hidden');
+        }
       } else {
         existingNotesBanner.classList.add('hidden');
+        bannerNotePhoto.classList.add('hidden');
       }
 
       resCodeBadge.textContent = (item.code || '').toUpperCase();
@@ -1091,6 +1084,10 @@ Fehlercode: ${code}`;
           ? '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">✓ Geholfen</span>'
           : '';
 
+        const photoBadge = item.notePhoto
+          ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">📷 Foto</span>'
+          : '';
+
         const noteSnippet = item.note
           ? `<p class="text-xs sm:text-sm text-emerald-300/90 bg-emerald-950/40 border border-emerald-500/20 rounded-lg px-3 py-2 line-clamp-2">📝 ${escapeHtml(item.note)}</p>`
           : '';
@@ -1108,7 +1105,7 @@ Fehlercode: ${code}`;
             </div>
             <div class="flex flex-col items-end gap-1 shrink-0">
               <span class="text-xs text-slate-500 font-mono">${dateStr}</span>
-              ${helpedBadge}
+              <div class="flex items-center gap-1">${photoBadge}${helpedBadge}</div>
             </div>
           </div>
           ${noteSnippet}
@@ -1156,10 +1153,10 @@ Fehlercode: ${code}`;
         const val = inputApiKey.value.trim();
         if (val) {
           localStorage.setItem(API_KEY_STORAGE, val);
-          showToast('Eigener Gemini API-Key gespeichert.', 'success');
+          showToast('API-Key lokal auf diesem Gerät gespeichert.', 'success');
         } else {
           localStorage.removeItem(API_KEY_STORAGE);
-          showToast('Standard-Key aktiv.', 'info');
+          showToast('Lokaler API-Key entfernt.', 'info');
         }
       } catch {
         showToast('Speichern nicht möglich.', 'error');
@@ -1172,7 +1169,7 @@ Fehlercode: ${code}`;
         localStorage.removeItem(API_KEY_STORAGE);
       } catch {}
       inputApiKey.value = '';
-      showToast('Standard-Key wiederhergestellt.', 'info');
+      showToast('API-Key gelöscht.', 'info');
     });
 
     tabSearch.addEventListener('click', () => switchTab('search'));
@@ -1191,7 +1188,29 @@ Fehlercode: ${code}`;
       searchForm.reset();
       inputManufacturerCustom.classList.add('hidden');
       resultContainer.classList.add('hidden');
+      draftNotePhoto = '';
+      updateNotePhotoPreview();
       inputCode.focus();
+    });
+
+    inputNotePhoto.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        draftNotePhoto = await compressPhotoFile(file);
+        updateNotePhotoPreview();
+        showToast('Foto für Team-Notiz hinzugefügt.', 'success');
+      } catch (err) {
+        showToast(err.message || 'Foto konnte nicht verarbeitet werden.', 'error');
+      } finally {
+        inputNotePhoto.value = '';
+      }
+    });
+
+    btnRemoveNotePhoto.addEventListener('click', () => {
+      draftNotePhoto = '';
+      updateNotePhotoPreview();
+      showToast('Foto entfernt.', 'info');
     });
 
     searchForm.addEventListener('submit', async (e) => {
@@ -1235,6 +1254,7 @@ Fehlercode: ${code}`;
           parts: aiData.parts || [],
           sources: aiData.sources || [],
           note: existing ? existing.note : '',
+          notePhoto: existing ? existing.notePhoto || '' : '',
           helped: existing ? existing.helped : false,
           source: 'KI-Diagnose (Online)',
           updatedAt: new Date().toISOString()
@@ -1258,27 +1278,28 @@ Fehlercode: ${code}`;
             model,
             serial,
             code,
-            title: 'Offline / Keine Live-Verbindung zur KI',
-            summary: `Fehlercode "${code}" für ${manufacturer} ${model} konnte gerade nicht online abgerufen werden. Du kannst trotzdem eine eigene Team-Notiz speichern.`,
+            title: 'Offline / Kein API-Key hinterlegt',
+            summary: `Fehlercode "${code}" für ${manufacturer} ${model} konnte nicht live abgefragt werden (${err.message || 'keine Verbindung'}). Du kannst unten eine eigene Team-Notiz speichern.`,
             safety: 'Vor Arbeiten an Gas-, Elektro- oder Abgasanlagen unbedingt die Hersteller-Sicherheitsvorschriften beachten.',
             values: [],
             causes: [
-              'Keine Internetverbindung im Heizungsraum',
-              'KI-Abfrage vorübergehend nicht erreichbar'
+              'Kein API-Key über das Zahnrad hinterlegt oder keine Internetverbindung',
+              'Noch kein Team-Eintrag vorhanden'
             ],
             steps: [
+              'Oben rechts über das Zahnrad einen gültigen Gemini API-Key speichern (falls noch nicht geschehen).',
               'Im Verlauf prüfen, ob das Team diesen Fehlercode bereits dokumentiert hat.',
-              'Hersteller-Serviceunterlagen oder Typenschild-QR-Code prüfen.',
               'Lösung nach Behebung unten als Team-Notiz für das nächste Mal speichern.'
             ],
             parts: [],
             note: '',
+            notePhoto: '',
             helped: false,
-            source: 'Offline-Fallback',
+            source: 'Offline / Vorlage',
             updatedAt: new Date().toISOString()
           };
           renderResult(fallbackCase);
-          showToast('Keine KI-Verbindung – Offline-Vorlage geladen.', 'info');
+          showToast(err.message || 'Offline-Vorlage geladen.', 'info');
         }
       } finally {
         btnSubmit.disabled = false;
@@ -1289,6 +1310,7 @@ Fehlercode: ${code}`;
     btnSaveNote.addEventListener('click', async () => {
       if (!currentCase) return;
       currentCase.note = noteTextarea.value.trim();
+      currentCase.notePhoto = draftNotePhoto || '';
       currentCase.helped = noteHelpedCheckbox.checked;
       currentCase.updatedAt = new Date().toISOString();
 
@@ -1300,20 +1322,30 @@ Fehlercode: ${code}`;
       }
       saveCasesLocal();
 
-      if (currentCase.note) {
+      const hasNote = Boolean(currentCase.note);
+      const hasPhoto = Boolean(currentCase.notePhoto);
+      if (hasNote || hasPhoto) {
         existingNotesBanner.classList.remove('hidden');
-        bannerNotePreview.textContent = currentCase.note;
+        bannerNotePreview.textContent = currentCase.note || '(Foto angehängt)';
         if (currentCase.helped) bannerHelpedTag.classList.remove('hidden');
         else bannerHelpedTag.classList.add('hidden');
+        if (hasPhoto) {
+          bannerNotePhoto.src = currentCase.notePhoto;
+          bannerNotePhoto.classList.remove('hidden');
+        } else {
+          bannerNotePhoto.src = '';
+          bannerNotePhoto.classList.add('hidden');
+        }
       } else {
         existingNotesBanner.classList.add('hidden');
+        bannerNotePhoto.classList.add('hidden');
       }
 
       const synced = await syncCaseToCloud(currentCase);
       if (synced) {
-        showToast('Team-Notiz in Firebase & lokal gespeichert!', 'success');
+        showToast('Team-Notiz in Firebase & Foto lokal gespeichert!', 'success');
       } else {
-        showToast('Lokal gespeichert (wird synchronisiert, sobald Netz da ist).', 'info');
+        showToast('Lokal gespeichert (Text wird synchronisiert, sobald Netz da ist).', 'info');
       }
     });
 
@@ -1442,162 +1474,6 @@ Fehlercode: ${code}`;
       const url = buildManufacturerPartUrl(getActiveManufacturer(), lastScannedCode, inputModel.value.trim());
       window.open(url, '_blank', 'noopener,noreferrer');
       await closeScannerModal();
-    });
-
-    btnScanAiIdentify.addEventListener('click', async () => {
-      if (!lastScannedCode) return;
-      const codeToCheck = lastScannedCode;
-      await closeScannerModal();
-      await runPartIdentification({ scannedCode: codeToCheck });
-    });
-
-    function closePartModal() {
-      partAiModal.classList.add('hidden');
-      inputPartPhoto.value = '';
-    }
-
-    btnClosePartModal.addEventListener('click', closePartModal);
-
-    function showPartResult(data) {
-      lastPartRecognition = data;
-      const mfg = data.manufacturer || getActiveManufacturer();
-      partAiManufacturer.textContent = mfg;
-      partAiName.textContent = data.partName || 'Unbekanntes Bauteil';
-      partAiDescription.textContent = data.description || '';
-      partAiUsage.textContent = data.usage || 'Keine weiteren Hinweise vorhanden.';
-
-      const nums = Array.isArray(data.partNumbers) ? data.partNumbers.filter(Boolean) : [];
-      if (nums.length > 0) {
-        partAiNumbersWrap.classList.remove('hidden');
-        partAiNumbers.innerHTML = '';
-        nums.forEach(num => {
-          const span = document.createElement('span');
-          span.className = 'px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold';
-          span.textContent = num;
-          partAiNumbers.appendChild(span);
-        });
-      } else {
-        partAiNumbersWrap.classList.add('hidden');
-      }
-
-      const searchQuery = nums[0] || data.partName || '';
-      partAiLink.href = buildManufacturerPartUrl(mfg, searchQuery, inputModel.value.trim());
-
-      partAiLoading.classList.add('hidden');
-      partAiError.classList.add('hidden');
-      partAiResult.classList.remove('hidden');
-    }
-
-    async function runPartIdentification({ base64Data = null, mimeType = 'image/jpeg', scannedCode = null }) {
-      partAiModal.classList.remove('hidden');
-      partAiResult.classList.add('hidden');
-      partAiError.classList.add('hidden');
-      partAiLoading.classList.remove('hidden');
-
-      if (base64Data) {
-        partPreviewWrap.classList.remove('hidden');
-        partPreviewImg.src = `data:${mimeType};base64,${base64Data}`;
-      } else {
-        partPreviewWrap.classList.add('hidden');
-      }
-
-      try {
-        if (!navigator.onLine) {
-          throw new Error('Keine Internetverbindung – KI-Erkennung benötigt Netz.');
-        }
-        const apiKey = getGeminiApiKey();
-        if (!apiKey) {
-          throw new Error('Kein Gemini API-Key hinterlegt.');
-        }
-
-        const activeMfg = getActiveManufacturer();
-        const promptText = scannedCode
-          ? `Identifiziere dieses SHK-Ersatzteil / Typenschild anhand des gescannten Codes "${scannedCode}" (vorausgewählter Hersteller: ${activeMfg}). Antworte NUR als valides JSON ohne Markdown: {"partName":"...","manufacturer":"...","description":"...","partNumbers":["..."],"usage":"Typischer Einbauort und Fehlerbilder"}`
-          : `Analysiere dieses Foto eines SHK-Ersatzteils oder Typenschilds (vorausgewählter Hersteller: ${activeMfg}). Antworte NUR als valides JSON ohne Markdown: {"partName":"...","manufacturer":"...","description":"...","partNumbers":["..."],"usage":"Typischer Einbauort und Fehlerbilder"}`;
-
-        const parts = [{ text: promptText }];
-        if (base64Data) {
-          parts.push({ inlineData: { mimeType, data: base64Data } });
-        }
-
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const response = await fetchWithBackoff(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts }],
-            tools: scannedCode ? [{ "google_search": {} }] : undefined
-          })
-        });
-
-        if (!response.ok) {
-          throw new Error(`KI-Anfrage fehlgeschlagen (Status ${response.status}).`);
-        }
-
-        const result = await response.json();
-        const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!text) throw new Error('Leere Antwort von der KI erhalten.');
-
-        const cleaned = text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-        const jsonStart = cleaned.indexOf('{');
-        const jsonEnd = cleaned.lastIndexOf('}');
-        if (jsonStart === -1 || jsonEnd === -1) {
-          throw new Error('KI-Antwort enthält kein gültiges JSON.');
-        }
-        const parsed = JSON.parse(cleaned.slice(jsonStart, jsonEnd + 1));
-
-        showPartResult(parsed);
-      } catch (err) {
-        partAiLoading.classList.add('hidden');
-        partAiError.textContent = err.message || 'Fehler bei der KI-Erkennung.';
-        partAiError.classList.remove('hidden');
-      }
-    }
-
-    inputPartPhoto.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const dataUrl = ev.target.result || '';
-        const match = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
-        if (!match) {
-          showToast('Bild konnte nicht gelesen werden.', 'error');
-          return;
-        }
-        runPartIdentification({ mimeType: match[1], base64Data: match[2] });
-      };
-      reader.readAsDataURL(file);
-    });
-
-    btnPartToNote.addEventListener('click', async () => {
-      if (!lastPartRecognition) return;
-      const nums = Array.isArray(lastPartRecognition.partNumbers) && lastPartRecognition.partNumbers.length > 0
-        ? ` (Nr.: ${lastPartRecognition.partNumbers.join(', ')})`
-        : '';
-      const entry = `Erkanntes Ersatzteil: ${lastPartRecognition.partName}${nums} [${lastPartRecognition.manufacturer || getActiveManufacturer()}]`;
-
-      if (noteTextarea.value.trim().length > 0) {
-        noteTextarea.value = `${noteTextarea.value.trim()}\n${entry}`;
-      } else {
-        noteTextarea.value = entry;
-      }
-
-      if (currentCase) {
-        currentCase.note = noteTextarea.value.trim();
-        currentCase.updatedAt = new Date().toISOString();
-        const idx = cases.findIndex(c => c.id === currentCase.id);
-        if (idx >= 0) cases[idx] = { ...currentCase };
-        else cases.unshift({ ...currentCase });
-        saveCasesLocal();
-        await syncCaseToCloud(currentCase);
-        existingNotesBanner.classList.remove('hidden');
-        bannerNotePreview.textContent = currentCase.note;
-        showToast('Ersatzteil in Team-Notiz übernommen & gespeichert!', 'success');
-      } else {
-        showToast('Ersatzteil in das Notizfeld eingetragen.', 'info');
-      }
-      closePartModal();
     });
 
     if ('serviceWorker' in navigator) {
