@@ -81,7 +81,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">SHK Fehlercode-Finder</h1>
-          <p class="text-xs text-slate-400 truncate">Gerätespezifische Diagnosen, Sollwerte &amp; Cloud-Sync</p>
+          <p class="text-xs text-slate-400 truncate">SHK-Datenbank, Messwerte &amp; Cloud-Sync</p>
         </div>
       </div>
 
@@ -102,49 +102,47 @@
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
         </svg>
-        <span>Suche &amp; Prüfliste</span>
+        <span>Diagnose</span>
       </button>
       <button id="tab-history" type="button" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span>Fälle &amp; Verlauf</span>
+        <span>Verlauf</span>
         <span id="history-count-badge" class="ml-0.5 px-2 py-0.5 rounded-full text-xs bg-slate-800 text-slate-300 font-mono">0</span>
       </button>
       <button id="tab-tools" type="button" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
         </svg>
-        <span>Praxis-Rechner</span>
+        <span>Rechner &amp; Werte</span>
       </button>
     </nav>
   </header>
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 pb-14">
 
-    <!-- ==================== VIEW 1: SUCHE & DIAGNOSE ==================== -->
+    <!-- ==================== VIEW 1: DIAGNOSE ==================== -->
     <section id="view-search" class="space-y-5">
 
-      <!-- Schnellaktion Scanner -->
-      <div>
-        <button id="btn-open-scanner-top" type="button" class="w-full h-12 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-sky-500/60 text-sky-300 font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10" />
-          </svg>
-          <span>Code scannen (QR / Barcode)</span>
-        </button>
-      </div>
-
       <!-- Suchformular Card -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
-        <div class="flex items-center justify-between mb-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
+        <div class="flex items-center justify-between gap-2">
           <h2 class="text-sm sm:text-base font-bold text-slate-100 uppercase tracking-wider flex items-center gap-2">
             <span class="w-2 h-5 rounded-full bg-amber-500"></span>
-            Anlagendaten &amp; Fehlercode
+            Gerät &amp; Fehlercode
           </h2>
-          <button id="btn-reset-form" type="button" class="text-xs font-medium text-slate-400 hover:text-amber-400 transition-colors px-2 py-1 rounded-lg hover:bg-slate-800">
-            Felder leeren
-          </button>
+          <div class="flex items-center gap-2">
+            <button id="btn-open-scanner-top" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10" />
+              </svg>
+              <span>Scan</span>
+            </button>
+            <button id="btn-reset-form" type="button" class="text-xs font-medium text-slate-400 hover:text-amber-400 transition-colors px-2 py-1 rounded-lg hover:bg-slate-800">
+              Leeren
+            </button>
+          </div>
         </div>
 
         <form id="search-form" class="space-y-4">
@@ -171,17 +169,15 @@
               <label for="input-model" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide">
                 Modell / Regelung
               </label>
-              <input id="input-model" list="model-suggestions" type="text" placeholder="z.B. ecoTEC plus VCW 206, Vitodens 200-W, Logamax GB172, CGB-2" class="w-full h-12 px-3.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-base focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" />
+              <input id="input-model" list="model-suggestions" type="text" placeholder="z.B. ecoTEC plus, Vitodens 200-W, GB172, CGB-2" class="w-full h-12 px-3.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-base focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" />
               <datalist id="model-suggestions">
                 <option value="ecoTEC plus / pro (VUW / VCW)"></option>
                 <option value="aroTHERM plus / VWL"></option>
                 <option value="Vitodens 200-W / Vitotronic"></option>
                 <option value="Vitocal 200-S / 250-A"></option>
                 <option value="Logamax plus GB172 / EMS plus"></option>
-                <option value="Logaplus WLW196i / BC400"></option>
                 <option value="Condens 7000i / 5000 / MX300"></option>
-                <option value="CGB-2 / BM-2"></option>
-                <option value="CHA Monoblock / BM-2"></option>
+                <option value="CGB-2 / CHA / BM-2"></option>
                 <option value="WGB / EcoTherm / LMS"></option>
                 <option value="Altherma 3 / EHVH"></option>
                 <option value="WPL / LWZ / WPM"></option>
@@ -212,50 +208,52 @@
             </div>
           </div>
 
+          <!-- Schnell-Chips für typische Codes -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <span class="text-[11px] font-semibold text-slate-500 uppercase mr-1">Schnelltest:</span>
+            <button type="button" data-quick-mfg="Vaillant" data-quick-model="ecoTEC plus" data-quick-code="F.28" class="quick-code-btn px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-mono text-amber-300 cursor-pointer">Vaillant F.28</button>
+            <button type="button" data-quick-mfg="Vaillant" data-quick-model="ecoTEC plus" data-quick-code="F.75" class="quick-code-btn px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-mono text-amber-300 cursor-pointer">Vaillant F.75</button>
+            <button type="button" data-quick-mfg="Viessmann" data-quick-model="Vitodens 200-W" data-quick-code="F4" class="quick-code-btn px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-mono text-amber-300 cursor-pointer">Viessmann F4</button>
+            <button type="button" data-quick-mfg="Buderus" data-quick-model="Logamax plus GB172" data-quick-code="6A" class="quick-code-btn px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-mono text-amber-300 cursor-pointer">Buderus 6A</button>
+            <button type="button" data-quick-mfg="Bosch / Junkers" data-quick-model="Condens 7000i" data-quick-code="227" class="quick-code-btn px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-mono text-amber-300 cursor-pointer">Bosch 227</button>
+            <button type="button" data-quick-mfg="Wolf" data-quick-model="CGB-2" data-quick-code="04" class="quick-code-btn px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-mono text-amber-300 cursor-pointer">Wolf 04</button>
+            <button type="button" data-quick-mfg="Brötje" data-quick-model="WGB" data-quick-code="128" class="quick-code-btn px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-mono text-amber-300 cursor-pointer">Brötje 128</button>
+          </div>
+
           <button id="btn-submit" type="submit" class="w-full h-14 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 active:scale-[0.99] text-slate-950 font-extrabold text-base sm:text-lg shadow-lg shadow-amber-900/30 flex items-center justify-center gap-2.5 transition-all cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
             </svg>
-            <span>Gerätediagnose &amp; Sollwerte anzeigen</span>
+            <span>Diagnose &amp; Sollwerte anzeigen</span>
           </button>
         </form>
       </div>
 
       <!-- Ladezustand -->
-      <div id="loading-state" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center space-y-4">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30">
-          <svg class="w-7 h-7 text-amber-400 animate-spin" fill="none" viewBox="0 0 24 24">
+      <div id="loading-state" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center space-y-3">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30">
+          <svg class="w-6 h-6 text-amber-400 animate-spin" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
           </svg>
         </div>
-        <div>
-          <p class="text-base font-bold text-white">Lade gerätespezifische Diagnose...</p>
-          <p class="text-sm text-slate-400 mt-1">Sollwerte, Fachhandwerker-Ebene &amp; Prüfliste werden aufbereitet.</p>
-        </div>
+        <p class="text-sm font-bold text-white">Lade Diagnose &amp; Sollwerte...</p>
       </div>
 
-      <!-- Ergebnis-Container -->
-      <div id="result-container" class="hidden space-y-5 animate-fade-up">
+      <!-- Ergebnis-Container (klar & übersichtlich gegliedert) -->
+      <div id="result-container" class="hidden space-y-4 animate-fade-up">
 
-        <div id="existing-notes-banner" class="hidden bg-emerald-950/60 border-2 border-emerald-500/60 rounded-2xl p-4 sm:p-5 shadow-lg">
-          <div class="flex items-start gap-3">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-sm font-extrabold text-emerald-300 uppercase tracking-wide">Team-Erfahrung vorhanden!</h3>
-                <span id="banner-helped-tag" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500 text-slate-950">✓ Hat geholfen</span>
-              </div>
-              <p id="banner-note-preview" class="text-sm text-emerald-100 mt-1.5 whitespace-pre-line"></p>
-              <img id="banner-note-photo" src="" alt="Gespeichertes Notiz-Foto" class="hidden mt-3 max-h-48 rounded-xl border border-emerald-500/30 object-contain bg-slate-950" />
-            </div>
+        <!-- Team-Notiz Banner (falls vorhanden) -->
+        <div id="existing-notes-banner" class="hidden bg-emerald-950/60 border-2 border-emerald-500/60 rounded-2xl p-4 shadow-lg">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-xs font-extrabold text-emerald-300 uppercase tracking-wide">Team-Notiz vorhanden</h3>
+            <span id="banner-helped-tag" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500 text-slate-950">✓ Hat geholfen</span>
           </div>
+          <p id="banner-note-preview" class="text-sm text-emerald-100 mt-1.5 whitespace-pre-line"></p>
+          <img id="banner-note-photo" src="" alt="Gespeichertes Notiz-Foto" class="hidden mt-3 max-h-48 rounded-xl border border-emerald-500/30 object-contain bg-slate-950" />
         </div>
 
+        <!-- Haupt-Diagnosekarte -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
           <div class="bg-gradient-to-r from-slate-800/90 to-slate-900 px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -268,106 +266,74 @@
             <span id="res-source-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700"></span>
           </div>
 
-          <div class="p-5 space-y-6">
-            <div>
-              <p id="res-summary" class="text-slate-200 text-sm sm:text-base leading-relaxed"></p>
-            </div>
+          <div class="p-5 space-y-5">
+            <p id="res-summary" class="text-slate-200 text-sm sm:text-base leading-relaxed"></p>
 
-            <div id="res-safety-box" class="bg-orange-950/50 border border-orange-500/50 rounded-xl p-4 flex items-start gap-3">
-              <svg class="w-6 h-6 text-orange-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-              </svg>
-              <div>
-                <h3 class="text-xs font-extrabold text-orange-400 uppercase tracking-wider mb-1">Sicherheitshinweis</h3>
-                <p id="res-safety" class="text-sm text-orange-100 leading-relaxed"></p>
+            <!-- Sicherheit & Fachhandwerkerebene nebeneinander auf Desktop -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="bg-orange-950/45 border border-orange-500/40 rounded-xl p-4">
+                <h3 class="text-xs font-extrabold text-orange-400 uppercase tracking-wider mb-1">1. Sicherheit</h3>
+                <p id="res-safety" class="text-xs sm:text-sm text-orange-100 leading-relaxed"></p>
+              </div>
+              <div class="bg-amber-950/30 border border-amber-500/35 rounded-xl p-4">
+                <h3 class="text-xs font-extrabold text-amber-300 uppercase tracking-wider mb-1">2. Fachhandwerkerebene &amp; Wartung</h3>
+                <p id="res-service-hint" class="text-xs sm:text-sm text-amber-100/90 leading-relaxed"></p>
               </div>
             </div>
 
-            <!-- Fachhandwerkerebene & Wartung -->
-            <details open class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 group">
-              <summary class="text-xs font-bold text-amber-300 uppercase tracking-wider cursor-pointer list-none flex items-center justify-between">
-                <span>Fachhandwerkerebene &amp; Wartungs-Hinweis</span>
-                <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-              </summary>
-              <p id="res-service-hint" class="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed"></p>
-            </details>
-
-            <!-- Gerätespezifische Richt- & Messwerte -->
+            <!-- Soll- & Messwerte -->
             <div id="res-values-wrapper" class="hidden">
-              <h3 class="text-sm font-bold text-cyan-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-                Geräte- &amp; Regelungs-Sollwerte
-              </h3>
+              <h3 class="text-xs font-extrabold text-cyan-400 uppercase tracking-wider mb-2.5">3. Soll- &amp; Messwerte</h3>
               <div id="res-values" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
             </div>
 
+            <!-- Ursachen -->
             <div>
-              <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                Wahrscheinlichste Ursachen
-              </h3>
-              <ul id="res-causes" class="space-y-2 text-sm sm:text-base text-slate-200"></ul>
+              <h3 class="text-xs font-extrabold text-amber-400 uppercase tracking-wider mb-2.5">4. Wahrscheinlichste Ursachen</h3>
+              <ul id="res-causes" class="space-y-1.5 text-sm text-slate-200"></ul>
             </div>
 
+            <!-- Checkliste zum Abhaken -->
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <h3 class="text-sm font-bold text-sky-400 uppercase tracking-wider flex items-center gap-2">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-                  </svg>
-                  Schritt-für-Schritt Prüfliste (zum Abhaken)
-                </h3>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <h3 class="text-xs font-extrabold text-sky-400 uppercase tracking-wider">5. Checkliste zum Abhaken</h3>
                 <span id="steps-progress-label" class="text-xs font-mono text-sky-300 bg-sky-500/10 border border-sky-500/30 px-2.5 py-0.5 rounded-full">0 / 0</span>
               </div>
-              <div id="res-steps" class="space-y-2 text-sm sm:text-base text-slate-100"></div>
+              <div id="res-steps" class="space-y-2 text-sm text-slate-100"></div>
             </div>
 
+            <!-- Ersatzteile -->
             <div>
-              <h3 class="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                </svg>
-                Typische Ersatzteile
-              </h3>
+              <h3 class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider mb-2.5">6. Typische Ersatzteile</h3>
               <div id="res-parts" class="flex flex-col sm:flex-row sm:flex-wrap gap-2"></div>
             </div>
           </div>
         </div>
 
-        <!-- Team-Notizen inkl. Foto-Funktion -->
+        <!-- Team-Notizen inkl. Foto -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm sm:text-base font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
-              Eigene Team-Notizen &amp; Praxistipps
-            </h3>
+            <h3 class="text-xs sm:text-sm font-bold text-emerald-400 uppercase tracking-wider">Team-Notiz &amp; Praxistipp</h3>
             <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-emerald-500/60 transition">
               <input id="note-helped-checkbox" type="checkbox" class="w-4 h-4 accent-emerald-500 rounded" />
               <span class="text-xs font-semibold text-slate-200">Erledigt / Hat geholfen</span>
             </label>
           </div>
 
-          <textarea id="note-textarea" rows="3" placeholder="z.B. Bei Kunde Müller war der Stecker der Gasarmatur korrodiert – gereinigt, danach lief sie sofort wieder..." class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"></textarea>
+          <textarea id="note-textarea" rows="3" placeholder="Messwerte, Ursache oder Lösung für das Team notieren..." class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"></textarea>
 
-          <!-- Foto-Vorschau & Upload bei Notiz -->
-          <div id="note-photo-preview-wrap" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2.5">
+          <div id="note-photo-preview-wrap" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-amber-300 uppercase tracking-wider">Foto zur Notiz</span>
-              <button id="btn-remove-note-photo" type="button" class="text-xs font-semibold text-rose-400 hover:text-rose-300 px-2 py-1 rounded-lg hover:bg-slate-900 transition cursor-pointer">
-                Foto entfernen
+              <span class="text-xs font-semibold text-amber-300 uppercase">Foto zur Notiz</span>
+              <button id="btn-remove-note-photo" type="button" class="text-xs font-semibold text-rose-400 hover:text-rose-300 px-2 py-1 rounded-lg hover:bg-slate-900 cursor-pointer">
+                Entfernen
               </button>
             </div>
             <img id="note-photo-preview-img" src="" alt="Notiz-Foto Vorschau" class="max-h-52 w-auto rounded-lg object-contain bg-slate-900" />
           </div>
 
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-            <label for="input-note-photo" class="h-11 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-amber-500/60 text-amber-300 font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <label for="input-note-photo" class="h-11 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -376,36 +342,36 @@
               <input id="input-note-photo" type="file" accept="image/*" capture="environment" class="hidden" />
             </label>
 
-            <button id="btn-save-note" type="button" class="h-11 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-lg shadow-emerald-950/50 transition cursor-pointer">
+            <button id="btn-save-note" type="button" class="h-11 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-sm transition cursor-pointer">
               Notiz speichern (Cloud + Offline)
             </button>
           </div>
         </div>
 
-        <!-- Eigenen gerätespezifischen Eintrag fest in Datenbank anlegen -->
+        <!-- Eigenen Geräte-Eintrag speichern -->
         <details class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl group">
-          <summary class="text-sm font-bold text-sky-400 uppercase tracking-wider cursor-pointer list-none flex items-center justify-between">
-            <span>Eigenen gerätespezifischen Eintrag / Sollwerte anlegen</span>
+          <summary class="text-xs sm:text-sm font-bold text-sky-400 uppercase tracking-wider cursor-pointer list-none flex items-center justify-between">
+            <span>Eigenen Geräte-Eintrag / Messwerte in Datenbank speichern</span>
             <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
           </summary>
           <form id="custom-kb-form" class="mt-4 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input id="kb-mfg" type="text" required placeholder="Hersteller (z.B. Vaillant)" class="h-11 px-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm" />
-              <input id="kb-model" type="text" required placeholder="Modell / Regelung (z.B. ecoTEC plus)" class="h-11 px-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm" />
+              <input id="kb-model" type="text" required placeholder="Modell / Regelung" class="h-11 px-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm" />
               <input id="kb-code" type="text" required placeholder="Code (z.B. F.28)" class="h-11 px-3 rounded-xl bg-slate-950 border border-slate-700 text-amber-300 font-mono text-sm uppercase" />
             </div>
             <input id="kb-title" type="text" required placeholder="Kurzbezeichnung des Fehlers" class="w-full h-11 px-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm" />
-            <input id="kb-values" type="text" placeholder="Mess-/Sollwerte (z.B. Gasdruck 20 mbar; Ionisation 4-8 µA)" class="w-full h-11 px-3 rounded-xl bg-slate-950 border border-slate-700 text-cyan-300 font-mono text-sm" />
+            <input id="kb-values" type="text" placeholder="Mess-/Sollwerte (getrennt durch ; z.B. Gasdruck 20 mbar; Ionisation 6 µA)" class="w-full h-11 px-3 rounded-xl bg-slate-950 border border-slate-700 text-cyan-300 font-mono text-sm" />
             <textarea id="kb-steps" rows="3" required placeholder="Prüfschritte (jede Zeile ein Schritt)..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm"></textarea>
             <button type="submit" class="h-11 px-5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition cursor-pointer">
-              In Datenbank speichern &amp; synchronisieren
+              In Datenbank speichern
             </button>
           </form>
         </details>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: FÄLLE & VERLAUF ==================== -->
+    <!-- ==================== VIEW 2: VERLAUF ==================== -->
     <section id="view-history" class="hidden space-y-5">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col md:flex-row gap-3">
@@ -437,7 +403,7 @@
       <div id="history-list" class="space-y-3"></div>
     </section>
 
-    <!-- ==================== VIEW 3: PRAXIS-RECHNER & WERTE ==================== -->
+    <!-- ==================== VIEW 3: RECHNER & WERTE ==================== -->
     <section id="view-tools" class="hidden space-y-5">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <!-- NTC & PT1000 Fühler-Rechner -->
@@ -465,7 +431,6 @@
               <span id="calc-pt1000" class="text-base font-mono font-bold text-emerald-300">1097,3 Ω</span>
             </div>
           </div>
-          <p class="text-[11px] text-slate-500">Näherungswerte für die Multimeter-Schnellprüfung; genaue Kennlinie immer im Datenblatt des Fühlers prüfen.</p>
         </div>
 
         <!-- Volumenstrom- & MAG-Rechner -->
@@ -500,7 +465,7 @@
         </div>
       </div>
 
-      <!-- Gas-, Abgas- & Füllwasser-Quickcheck -->
+      <!-- Gas-, Abgas- & Füllwasser-Richtwerte -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl">
         <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider">Gas-, Abgas- &amp; Füllwasser-Richtwerte</h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -602,183 +567,321 @@
     const STORAGE_KEY = 'shk_error_code_finder_cases_v1';
     const CUSTOM_KB_STORAGE = 'shk_custom_device_kb_v1';
 
-    // Gerätespezifische Datenbank (Hersteller + Modell/Regelung + Fehlercode)
+    // Erweiterte geräte- & regelungsspezifische Datenbank
     const BUILTIN_DEVICE_KB = [
+      // VAILLANT
       {
         manufacturer: 'Vaillant',
         models: ['ecotec', 'vuw', 'vcw', 'plus', 'pro', 'exclusive'],
         codes: ['F.28', 'F28'],
-        title: 'Zündversagen (Vaillant ecoTEC / VCW / VUW)',
-        summary: 'Der Brenner startet nach mehreren Zündversuchen nicht oder die Flamme geht kurz nach Zündung wieder aus.',
-        safety: 'Gasabsperrhahn prüfen, auf Gasgeruch achten und vor Arbeiten an Gasarmatur oder Zündelektrode spannungsfrei schalten.',
-        serviceHint: 'Fachhandwerkerebene bei Vaillant-Regelungen über „Menü“ → „Fachhandwerker“ (Code meist 17 oder 00 je nach Modell) bzw. Info/Menü öffnen; Fehlerspeicher & Statuscodes (S.0–S.98) prüfen.',
+        title: 'Zündversagen (Vaillant ecoTEC plus / pro / VCW / VUW)',
+        summary: 'Brenner zündet nach mehreren Versuchen nicht oder Flamme bricht direkt nach Start ab.',
+        safety: 'Gasabsperrhahn prüfen, auf Gasgeruch achten und vor Arbeiten an Gasarmatur oder Elektroden spannungsfrei schalten.',
+        serviceHint: 'Fachhandwerkerebene über „Menü“ → „Fachhandwerker“ (Code meist 17 oder 00 je nach Modell) öffnen; S-Status (S.0–S.98) und Fehlerhistorie prüfen.',
         values: [
-          { label: 'Gas-Fließdruck Erdgas (Vaillant)', value: '20 mbar (18–25)', note: 'bei Nennwärmeleistung am Messstutzen' },
-          { label: 'Ionisationsstrom Sollbereich', value: 'ca. 4–12 µA', note: 'im stabilen Brennerbetrieb' },
+          { label: 'Gas-Fließdruck Erdgas', value: '20 mbar (18–25)', note: 'bei Nennwärmeleistung am Messstutzen' },
+          { label: 'Ionisationsstrom', value: 'ca. 4–12 µA', note: 'im stabilen Brennerbetrieb' },
           { label: 'Zündelektroden-Abstand', value: '3–4 mm', note: 'Keramik & Elektrode auf Risse/Zunder prüfen' }
         ],
         causes: [
-          'Gas-Fließdruck bricht bei Öffnen der Gasarmatur ein (z. B. Zählerregler oder Absperrhahn gedrosselt)',
-          'Ionisations- oder Zündelektrode verrußt/verzundert bzw. Masse-/Steckverbindung Wackelkontakt',
-          'Kondensatsiphon nicht mit Wasser gefüllt oder verstopft (Abgas-/Kondensatrückstau)'
+          'Gas-Fließdruck bricht unter Last ein (Gasarmatur/Zählerregler/Absperrung)',
+          'Ionisations-/Zündelektrode verrußt/verzundert oder Steck-/Massekontakt gestört',
+          'Kondensatsiphon trocken oder verstopft'
         ],
         steps: [
-          'Am Gasgerät S-Status beim Start beobachten (z. B. S.3/S.4 Zündung) und Gas-Fließdruck unter Last messen (Soll ca. 20 mbar Erdgas).',
-          'Kondensatsiphon abnehmen, reinigen und mit Wasser füllen, bevor das Gerät wieder gestartet wird.',
-          'Zünd-/Ionisationselektrode und Steckverbindungen auf der Leiterplatte prüfen; Abstand & Oberfläche kontrollieren.',
-          'Nach Behebung Entstörtaste drücken und Flammenstabilität / Ionisationsstrom im Betrieb prüfen.'
+          'Gas-Fließdruck unter Last messen (Soll ca. 20 mbar Erdgas) und Gasabsperreinrichtung prüfen.',
+          'Kondensatsiphon reinigen und mit Wasser füllen.',
+          'Zünd-/Ionisationselektrode, Kabelbaum und Stecker auf Leiterplatte prüfen.',
+          'Entstörtaste drücken und Flammenstabilität / Ionisationsstrom kontrollieren.'
         ],
-        parts: ['Vaillant Ionisationselektrode', 'Vaillant Zündelektrode / Zündkabel', 'Kondensatsiphon', 'VR 30 / Gasarmatur']
+        parts: ['Vaillant Ionisationselektrode', 'Vaillant Zündelektrode / Kabel', 'Kondensatsiphon', 'Gasarmatur']
+      },
+      {
+        manufacturer: 'Vaillant',
+        models: ['ecotec', 'vuw', 'vcw', 'plus', 'pro'],
+        codes: ['F.29', 'F29'],
+        title: 'Flammenabriss im Betrieb / Rückzündung (Vaillant ecoTEC)',
+        summary: 'Flamme erlischt während des Brennerbetriebs und Wiederzündung schlägt fehl.',
+        safety: 'Abgasweg, Kondensatablauf und Gaszufuhr prüfen; vor Arbeiten spannungsfrei schalten.',
+        serviceHint: 'Fachhandwerkerebene öffnen → Prüfprogramm P.00–P.07 bzw. Messwerte/Störhistorie prüfen.',
+        values: [
+          { label: 'Gas-Fließdruck Erdgas', value: '20 mbar (18–25)', note: 'unter Volllast' },
+          { label: 'Ionisationsstrom', value: 'ca. 4–12 µA', note: 'dürfen im Betrieb nicht einbrechen' },
+          { label: 'Abgas-/Kondensatweg', value: 'frei / gefüllt', note: 'Siphon mit Wasser gefüllt' }
+        ],
+        causes: [
+          'Abgasrezirkulation / verstopfter Kondensatsiphon',
+          'Gas-Fließdruckschwankung oder verschmutzte Ionisationselektrode',
+          'Feuchtigkeit / Kontaktproblem an Zünd-/Ionisationsleitung'
+        ],
+        steps: [
+          'Kondensatsiphon und Abgasführung auf freien Durchgang prüfen.',
+          'Ionisationselektrode und Steckverbindungen kontrollieren.',
+          'Probelauf starten und Ionisationsstrom sowie Gasdruck im Betrieb beobachten.'
+        ],
+        parts: ['Vaillant Ionisationselektrode', 'Kondensatsiphon', 'Gasarmatur']
       },
       {
         manufacturer: 'Vaillant',
         models: ['ecotec', 'vuw', 'vcw', 'arotherm', 'vwl'],
-        codes: ['F.75', 'F75'],
-        title: 'Drucksprung / Pumpen- bzw. Drucksensor-Fehler (Vaillant)',
-        summary: 'Bei Druckaufbau durch die Pumpe wird kein ausreichender Drucksprung erkannt (häufig an ecoTEC / aroTHERM).',
-        safety: 'Heißes Heizwasser und Systemdruck beachten; vor Arbeiten an Sensorik oder Pumpe Druck und Temperatur prüfen.',
-        serviceHint: 'Fachhandwerkerebene öffnen → Prüfprogramm P.00–P.07 bzw. Diagnose/Sensorwerte prüfen (Anlagendruck in bar und Pumpendrehzahl).',
+        codes: ['F.75', 'F75', 'F.22', 'F22'],
+        title: 'Drucksprung / Wasserdruck zu niedrig (Vaillant ecoTEC / aroTHERM)',
+        summary: 'Kein ausreichender Druckanstieg beim Pumpenstart (F.75) bzw. Anlagendruck unter Grenzwert (F.22).',
+        safety: 'Heißwasser und Systemdruck beachten; vor Arbeiten an Sensorik oder Pumpe Druck/Temperatur prüfen.',
+        serviceHint: 'Fachhandwerkerebene öffnen → Druck- und Pumpenwerte im Diagnose-/Prüfmenü ablesen.',
         values: [
           { label: 'Anlagendruck kalt', value: '1,0–2,0 bar', note: 'empfohlen ca. 1,5 bar' },
-          { label: 'Druckanstieg bei Pumpenstart', value: '≥ 0,15–0,20 bar', note: 'je nach Gerätetyp' },
+          { label: 'Drucksprung Pumpenstart', value: '≥ 0,15–0,20 bar', note: 'geräteabhängig' },
           { label: 'MAG-Vordruck', value: '0,75–1,0 bar', note: 'wasserseitig drucklos' }
         ],
         causes: [
-          'Zu wenig Wasser im Heizkreis oder Luftpolster vor/in der Pumpe',
-          'Wasserdrucksensor verschmutzt/defekt oder Pumpe blockiert / schwergängig',
-          'Absperrventile oder Schmutzfänger im Vor-/Rücklauf geschlossen bzw. zugesetzt'
+          'Zu niedriger Fülldruck oder Luft im Pumpen-/Sensorkreis',
+          'Wasserdrucksensor verschmutzt/defekt oder Pumpe blockiert',
+          'Absperrventile oder Schmutzfänger geschlossen/verstopft'
         ],
         steps: [
-          'Heizungsdruck im Display ablesen und bei Bedarf auf ca. 1,5 bar auffüllen; Anlage entlüften.',
-          'Absperrhähne (Vorlauf/Rücklauf) und Schmutzfänger prüfen.',
-          'Drucksensor und Pumpenstecker/Pumpendrehzahl über Fachhandwerkerebene kontrollieren; Sensor ggf. reinigen/tauschen.'
+          'Anlagendruck auf ca. 1,5 bar (kalt) ergänzen und entlüften.',
+          'Absperrhähne und Schmutzfänger prüfen.',
+          'Drucksensor und Pumpenfunktion/Drehzahl prüfen.'
         ],
-        parts: ['Vaillant Wasserdrucksensor', 'Hocheffizienz-Umwälzpumpe', 'MAG / Füllventil']
+        parts: ['Vaillant Wasserdrucksensor', 'Umwälzpumpe', 'MAG / Füllarmatur']
       },
+
+      // VIESSMANN
       {
         manufacturer: 'Viessmann',
         models: ['vitodens', 'vitotronic', '200-w', '100-w', '300-w'],
-        codes: ['F4', 'F.4', '04'],
-        title: 'Feuerungsautomat / Flammenbildung gestört (Viessmann Vitodens)',
-        summary: 'Die Vitodens-Regelung meldet nach Zündversuchen keine Flammenrückmeldung.',
-        safety: 'Gaszufuhr absperren, Sicherheitsregeln für Gasgeräte einhalten und vor Arbeiten spannungsfrei schalten.',
-        serviceHint: 'An Vitotronic-Regelungen „OK“ und „≡“ (Menü) bzw. Service-Taste gedrückt halten, um die Codierebene 1 / Service-Menü zu öffnen; Fehlerhistorie & Ionisation prüfen.',
+        codes: ['F4', 'F.4', '04', 'EA'],
+        title: 'Flammenbildung / Feuerungsautomat gestört (Viessmann Vitodens)',
+        summary: 'Keine Flammenrückmeldung bzw. Zündstörung an Vitodens mit Vitotronic / One Base.',
+        safety: 'Gaszufuhr prüfen und vor Arbeiten spannungsfrei schalten.',
+        serviceHint: 'An Vitotronic „OK“ + „≡“ (Menü) bzw. Service-Taste gedrückt halten für Codierebene 1 / Service-Menü; Fehlerhistorie & Ionisation prüfen.',
         values: [
           { label: 'Gas-Fließdruck Erdgas', value: '18–25 mbar', note: 'geräteabhängig am Gasventil' },
           { label: 'Ionisationsstrom', value: 'ca. 3–15 µA', note: 'je nach Vitodens-Baureihe' },
           { label: 'CO2-Wert Brennwert', value: 'ca. 8,5–9,5 %', note: 'mit Abgasmessgerät prüfen' }
         ],
         causes: [
-          'Ionisationselektrode verschlissen/verrußt oder Kabelbaum/Stecker fehlerhaft',
-          'Gasarmatur öffnet nicht oder Gas-Fließdruck zu niedrig',
+          'Ionisations-/Zündelektrode verrußt/verschlissen oder Stecker/Kabel defekt',
+          'Gas-Fließdruck zu niedrig oder Gasarmatur öffnet nicht',
           'Kondensatwanne / Siphon verstopft oder Feuerungsautomat gestört'
         ],
         steps: [
           'Gas-Fließdruck und Gasabsperrung prüfen.',
-          'Brennerdeckel öffnen, Ionisationselektrode und Zündelektrode prüfen sowie Kondensatablauf/Siphon kontrollieren.',
-          'Entstörung auslösen, Zündablauf beobachten und Ionisationsstrom sowie CO₂-Wert messen.'
+          'Elektroden und Kondensatablauf/Siphon kontrollieren.',
+          'Entstörung auslösen, Zündung beobachten und Ionisationsstrom / CO₂ messen.'
         ],
-        parts: ['Viessmann Ionisationselektrode', 'Viessmann Zündelektrode', 'Gasarmatur / Feuerungsautomat', 'Kondensatsiphon']
+        parts: ['Viessmann Ionisationselektrode', 'Viessmann Zündelektrode', 'Gasarmatur', 'Kondensatsiphon']
       },
+      {
+        manufacturer: 'Viessmann',
+        models: ['vitodens', 'vitocal', 'vitotronic', '200-s', '250-a'],
+        codes: ['16', 'b1', 'A9', 'E9'],
+        title: 'Wasserdruck / Fühler- bzw. Kältekreis-/Kommunikationsmeldung (Viessmann)',
+        summary: 'Anlagendruck-/Temperatur-/Fühler- bzw. Wärmepumpen-Meldung an der Viessmann-Regelung.',
+        safety: 'Bei Heizwasser Druck/Temperatur beachten; bei Wärmepumpen Kältekreis- und Elektro-Sicherheitsregeln einhalten.',
+        serviceHint: 'Service-Menü / Codierebene 1 bzw. ViGuide / Regler-Diagnose öffnen und Fühler-/Druckwerte auslesen.',
+        values: [
+          { label: 'Anlagendruck kalt', value: '1,2–2,0 bar', note: 'je nach Anlagenhöhe' },
+          { label: 'Spreizung Heizkreis', value: 'ca. 4–8 K (WP) / 10–15 K (Heizkessel)', note: 'betriebspunktabhängig' },
+          { label: 'NTC-Fühler (25 °C)', value: 'ca. 10–12 kΩ', note: 'kennlinienabhängig' }
+        ],
+        causes: [
+          'Zu niedriger Anlagendruck, Luft oder unzureichender Volumenstrom',
+          'Fühler-/Steckverbindung fehlerhaft oder Sensorwert unplausibel',
+          'Bus-/Kommunikationsverbindung oder Regelparameter prüfen'
+        ],
+        steps: [
+          'Anlagendruck, Entlüftung und Volumenstrom/Spreizung prüfen.',
+          'Fühlerwerte und Steckverbindungen im Servicemenü kontrollieren.',
+          'Störung quittieren und Betriebszustand überwachen.'
+        ],
+        parts: ['Viessmann Temperaturfühler', 'Drucksensor / MAG', 'Umwälzpumpe / Schmutzfänger']
+      },
+
+      // BUDERUS
       {
         manufacturer: 'Buderus',
         models: ['logamax', 'gb172', 'gb192', 'ems plus', 'bc10', 'bc400'],
-        codes: ['6A', '6-A', '227'],
-        title: 'Keine Flammenbildung nach Zündung (Buderus Logamax / EMS)',
-        summary: 'Der Brenner zündet nicht oder die Flamme wird nach dem Zündfunken nicht erkannt.',
-        safety: 'Gasabsperreinrichtung prüfen und vor Arbeiten an Gasarmatur oder Elektroden spannungsfrei schalten.',
-        serviceHint: 'An Logamatic EMS plus / BC die Tasten „Menü“ + „Zurück“ bzw. Service-Menü nutzen, um Messwerte (Ionisation, Gasdruck, Fehlerhistorie) auszulesen.',
+        codes: ['6A', '6-A', '227', '1010'],
+        title: 'Keine Flammenbildung / Ionisation (Buderus Logamax / EMS plus)',
+        summary: 'Brenner zündet nicht oder Ionisationssignal wird nicht erkannt (Logamax plus / EMS plus).',
+        safety: 'Gasabsperrung prüfen, L/N-Netzanschluss beachten und vor Arbeiten spannungsfrei schalten.',
+        serviceHint: 'An Logamatic EMS plus / BC „Menü“ + „Zurück“ bzw. Service-Menü öffnen und Ionisationsstrom, Gasdruck sowie Fehlerhistorie prüfen.',
         values: [
           { label: 'Gas-Fließdruck Erdgas', value: '18–25 mbar', note: 'unter Last prüfen' },
           { label: 'Ionisationsstrom', value: 'ca. 3–12 µA', note: 'geräteabhängig' },
-          { label: 'Netzspannung / Phase', value: '230 V AC', note: 'auf korrekte L/N-Zuordnung achten' }
+          { label: 'Netzspannung', value: '230 V AC', note: 'auf korrekte L/N-Lage prüfen' }
         ],
         causes: [
-          'Ionisationsstrom zu niedrig / Elektrode verrußt oder defekt',
-          'Gas-Fließdruck unzureichend oder Gasarmatur schaltet nicht frei',
-          'Kondensatsiphon verstopft oder L/N-Vertauschung / Massefehler'
+          'Ionisationselektrode verrußt/defekt oder zu geringer Ionisationsstrom',
+          'Gas-Fließdruck zu niedrig oder Gasarmatur schaltet nicht',
+          'Kondensatsiphon verstopft oder L/N-Vertauschung'
         ],
         steps: [
-          'Gas-Fließdruck messen und Kondensatsiphon auf freien Ablauf prüfen.',
-          'Elektroden und Steckverbindungen prüfen; bei EMS-Regelung den aktuellen Ionisationswert im Servicemenü ablesen.',
-          'Störung quittieren und Probelauf mit Abgas- und Flammenkontrolle durchführen.'
+          'Gas-Fließdruck und Kondensatsiphon prüfen.',
+          'Elektroden und Stecker prüfen; Ionisationsstrom im Servicemenü ablesen.',
+          'Quittieren und Probelauf mit Abgas-/Flammenkontrolle durchführen.'
         ],
         parts: ['Buderus Ionisationselektrode', 'Zündelektrode', 'Gasarmatur', 'Siphon']
       },
       {
+        manufacturer: 'Buderus',
+        models: ['logamax', 'gb172', 'logaplus', 'wlw196i', 'ems plus'],
+        codes: ['3P', '8Y', 'H01'],
+        title: 'Volumenstrom / Durchfluss / Wärmepumpen-Meldung (Buderus)',
+        summary: 'Durchfluss-/Volumenstrom- bzw. Anlagen-/Wärmepumpen-Meldung an Buderus-Systemen.',
+        safety: 'Vor Arbeiten an Hydraulik oder Wärmepumpe drucklos/spannungsfrei schalten.',
+        serviceHint: 'Fachmann-Ebene am Bedienmodul / BC öffnen und Volumenstrom, Vor-/Rücklauftemperatur sowie Pumpenstufe prüfen.',
+        values: [
+          { label: 'Anlagendruck kalt', value: '1,2–2,0 bar', note: 'je nach Anlagenhöhe' },
+          { label: 'Spreizung WP', value: 'ca. 4–8 K', note: 'Vorlauf minus Rücklauf' },
+          { label: 'MAG-Vordruck', value: '0,75–1,0 bar', note: 'wasserseitig drucklos' }
+        ],
+        causes: [
+          'Zu geringer Volumenstrom (Schmutzfänger, geschlossene Ventile, Pumpenstufe)',
+          'Anlagendruck zu niedrig oder Luft im System',
+          'Durchfluss-/Temperatursensor oder Reglereinstellung prüfen'
+        ],
+        steps: [
+          'Anlagendruck, Absperrventile und Schmutzfänger prüfen.',
+          'Pumpenleistung, Volumenstrom und Spreizung im Servicemenü ablesen.',
+          'Störung quittieren und Betrieb prüfen.'
+        ],
+        parts: ['Schmutzfänger', 'Umwälzpumpe / Sensor', 'MAG']
+      },
+
+      // BOSCH / JUNKERS
+      {
         manufacturer: 'Bosch / Junkers',
         models: ['condens', '7000i', '5000', 'cerapur', 'mx300', 'cw400'],
-        codes: ['227', '1010', '2959'],
-        title: 'Zünd-/Flammenstörung bzw. Druck-/Sensorstörung (Bosch Condens)',
-        summary: 'Kennzeichnender Störcode für fehlende Flammenbildung / Ionisation bzw. Anlagendruck-/Regelungsmeldung bei Bosch/Junkers.',
-        safety: 'Gas und Strom vor Arbeiten sicher trennen; bei Druckfehlern Anlage abkühlen lassen und drucklos prüfen.',
-        serviceHint: 'Über das Service-/Menü-Symbol (Schraubenschlüssel/Menü) die Fachhandwerkerebene bzw. Messwertanzeige (Druck, Temperatur, Ionisation) öffnen.',
+        codes: ['227', '228', '1010', '2959'],
+        title: 'Zünd-/Flammen- bzw. Druck-/Regelungsmeldung (Bosch / Junkers Condens)',
+        summary: 'Typische Störmeldung der Bosch/Junkers-Regelung bei Zünd-/Flammenbildung (227/228) oder Druck/System (1010/2959).',
+        safety: 'Gas und Strom vor Arbeiten sicher trennen; bei Druckfehlern abkühlen lassen.',
+        serviceHint: 'Service-/Menü-Taste drücken, Fachhandwerkerebene öffnen und Messwerte (Druck, Temperatur, Ionisation) prüfen.',
         values: [
-          { label: 'Gas-Fließdruck Erdgas', value: '18–25 mbar', note: 'geräteabhängig prüfen' },
+          { label: 'Gas-Fließdruck Erdgas', value: '18–25 mbar', note: 'geräteabhängig' },
           { label: 'Anlagendruck kalt', value: '1,2–2,0 bar', note: 'je nach Anlagenhöhe' },
           { label: 'Ionisationsstrom', value: 'ca. 3–12 µA', note: 'im Brennerbetrieb' }
         ],
         causes: [
-          'Elektrode / Ionisation oder Gaszufuhr gestört (Code 227)',
-          'Zu niedriger Anlagendruck oder Drucksensor-Signal außerhalb Sollbereich',
-          'Kondensat-/Abgasweg oder Fühler-/Steckverbindung fehlerhaft'
+          'Elektrode / Ionisation oder Gaszufuhr gestört',
+          'Anlagendruck zu niedrig oder Drucksensor fehlerhaft',
+          'Kondensatsiphon oder Steckverbindung prüfen'
         ],
         steps: [
-          'Anlagendruck und Gas-Fließdruck prüfen.',
-          'Ionisations-/Zündelektrode, Siphon und Steckverbindungen kontrollieren.',
-          'Fehler quittieren, Probelauf starten und Messwerte im Servicemenü gegenprüfen.'
+          'Anlagendruck und Gas-Fließdruck messen.',
+          'Elektroden, Siphon und Steckverbindungen prüfen.',
+          'Fehler quittieren und Probelauf kontrollieren.'
         ],
         parts: ['Bosch/Junkers Ionisationselektrode', 'Drucksensor', 'Gasarmatur', 'Siphon']
       },
+
+      // WOLF
       {
         manufacturer: 'Wolf',
         models: ['cgb-2', 'cgb', 'cha', 'bm-2', 'mgb-2'],
-        codes: ['04', '4', '12', '20'],
-        title: 'Brenner-/Flammen- bzw. Temperatur-/Sicherheitsstörung (Wolf CGB-2 / CHA)',
-        summary: 'Störmeldung an der Wolf-Regelung (BM-2 / Kesselregelung) für Zündung, Flamme oder Temperatur-/Sicherheitsparameter.',
-        safety: 'Gas- und Stromversorgung vor Arbeiten sichern; bei Wärmepumpen (CHA) Kältekreis- und Hochvolthinweise beachten.',
-        serviceHint: 'Am BM-2 über „Menü“ → „Fachmann“ (Code meist 1111 je nach Gerät/Stand) die Fachhandwerkerebene öffnen und Messwerte/Störhistorie prüfen.',
+        codes: ['04', '4', '12', '20', '50'],
+        title: 'Brenner-/Flammen- bzw. Sicherheits-/Temperaturstörung (Wolf CGB-2 / CHA)',
+        summary: 'Störmeldung an Wolf CGB-2 / CHA mit BM-2-Regelung.',
+        safety: 'Gas und Strom vor Arbeiten trennen; bei CHA Kältekreis- und Elektrohinweise beachten.',
+        serviceHint: 'Am BM-2 über „Menü“ → „Fachmann“ (Code meist 1111 je nach Stand) Fachhandwerkerebene öffnen und Messwerte/Störhistorie prüfen.',
         values: [
-          { label: 'Gas-Fließdruck Erdgas', value: '18–25 mbar', note: 'unter Last prüfen' },
+          { label: 'Gas-Fließdruck Erdgas', value: '18–25 mbar', note: 'unter Last' },
           { label: 'Spreizung Heizkreis (CHA)', value: 'ca. 4–7 K', note: 'Vorlauf minus Rücklauf' },
-          { label: 'Anlagendruck kalt', value: '1,2–2,0 bar', note: 'je nach Anlagenschema' }
-        ],
-        causes: [
-          'Zünd-/Ionisationsproblem, Gasdruckabfall oder verstopfter Kondensatablauf (CGB-2)',
-          'Zu geringer Volumenstrom, Luft oder Fühler-/Regelwertabweichung',
-          'Kontaktproblem an Steckern oder Sicherheitstemperaturbegrenzer/Fühler'
-        ],
-        steps: [
-          'Im BM-2 unter Fachmann-Ebene Messwerte und Störhistorie auslesen.',
-          'Gasdruck/Siphon (Gas) bzw. Volumenstrom/Filter/Spreizung (WP) prüfen.',
-          'Störung entriegeln und Probelauf überwachen.'
-        ],
-        parts: ['Wolf Ionisations-/Zündelektrode', 'Temperaturfühler / STB', 'Schmutzfänger / Pumpe']
-      },
-      {
-        manufacturer: 'Brötje',
-        models: ['wgb', 'ecotherm', 'lms', 'isr'],
-        codes: ['128', '133', '10'],
-        title: 'Flammenabriss / Fehlstart / Kesselstörung (Brötje WGB / LMS)',
-        summary: 'Typische Störmeldung der LMS-Feuerungsautomatik / Brötje-Regelung bei Zünd-/Flammen- oder Reglerproblemen.',
-        safety: 'Gasabsperrung prüfen, vor Arbeiten spannungsfrei schalten und nach Eingriffen Dichtheits-/Abgasmessung durchführen.',
-        serviceHint: 'Über die Bedieneinheit / Info- bzw. Fachmann-Ebene (je nach LMS/ISR-Regelung) Messwerte (Ionisation, Kesseltemperatur, Fehlerhistorie) aufrufen.',
-        values: [
-          { label: 'Gas-Fließdruck Erdgas', value: '18–25 mbar', note: 'unter Last messen' },
-          { label: 'Ionisationsstrom', value: 'ca. 3–12 µA', note: 'LMS-Sollbereich prüfen' },
           { label: 'Anlagendruck kalt', value: '1,2–2,0 bar', note: 'je nach Anlagenhöhe' }
         ],
         causes: [
-          'Ionisationselektrode verschmutzt/defekt oder Gas-Fließdruck zu niedrig',
-          'Kondensatablauf/Siphon oder Abgasführung behindert',
-          'Zündtrafo/Kabelbaum oder Feuerungsautomat gestört'
+          'Zündung/Ionisation, Gasdruck oder Kondensatablauf (CGB-2)',
+          'Volumenstrom/Abtauung/Fühler (CHA)',
+          'Stecker-/Kontakt- oder Sicherheitskettenproblem'
+        ],
+        steps: [
+          'Im BM-2 unter Fachmann-Ebene Messwerte & Störhistorie prüfen.',
+          'Gasdruck/Siphon (Gas) bzw. Volumenstrom/Filter/Spreizung (WP) kontrollieren.',
+          'Störung entriegeln und Probelauf beobachten.'
+        ],
+        parts: ['Wolf Ionisations-/Zündelektrode', 'Fühler / STB', 'Schmutzfänger / Pumpe']
+      },
+
+      // BRÖTJE
+      {
+        manufacturer: 'Brötje',
+        models: ['wgb', 'ecotherm', 'lms', 'isr'],
+        codes: ['128', '133', '10', '02'],
+        title: 'Flammenabriss / Fehlstart / Kesselstörung (Brötje WGB / LMS)',
+        summary: 'Störmeldung der LMS-Feuerungsautomatik / Brötje-Regelung.',
+        safety: 'Gasabsperrung prüfen und vor Arbeiten spannungsfrei schalten.',
+        serviceHint: 'Über Info-/Service- bzw. Fachmann-Ebene Messwerte (Ionisation, Temperatur, Fehlerhistorie) abrufen.',
+        values: [
+          { label: 'Gas-Fließdruck Erdgas', value: '18–25 mbar', note: 'unter Last' },
+          { label: 'Ionisationsstrom', value: 'ca. 3–12 µA', note: 'LMS-Sollbereich' },
+          { label: 'Anlagendruck kalt', value: '1,2–2,0 bar', note: 'je nach Anlagenhöhe' }
+        ],
+        causes: [
+          'Ionisationselektrode, Gas-Fließdruck oder Kondensatsiphon',
+          'Zündtrafo/Kabelbaum oder Feuerungsautomat',
+          'Fühler-/Regelwertabweichung'
         ],
         steps: [
           'Gas-Fließdruck und Kondensatsiphon prüfen.',
-          'Ionisations-/Zündelektrode und Steckverbindungen kontrollieren.',
-          'Entstörung starten und Flammen-/Abgaswerte im Betrieb prüfen.'
+          'Ionisations-/Zündelektrode und Stecker kontrollieren.',
+          'Entstörung starten und Flammen-/Abgaswerte prüfen.'
         ],
         parts: ['Brötje Ionisationselektrode', 'Zündelektrode', 'Siphon', 'Gasarmatur']
+      },
+
+      // DAIKIN & STIEBEL ELTRON (Wärmepumpe)
+      {
+        manufacturer: 'Daikin',
+        models: ['altherma', 'altherma 3', 'ehvh', 'erlq', 'edla'],
+        codes: ['7H', 'U4', 'E9', 'A1'],
+        title: 'Durchfluss / Kommunikation / Expansion / Leiterplatte (Daikin Altherma)',
+        summary: 'Typische Daikin-Altherma-Meldung für Volumenstrom/Pumpe (7H), Kommunikation Innen-/Außengerät (U4) oder Kältekreis/Platine.',
+        safety: 'Allpolig spannungsfrei schalten; Kältekreis-Arbeiten nur mit Sachkunde.',
+        serviceHint: 'Am Daikin-Regler „Menü“ → „Benutzerprofil“ / „Installateur“ (Installateur-Code je nach Modell/Generation) öffnen und Durchfluss/Sensoren prüfen.',
+        values: [
+          { label: 'Spreizung Heizkreis WP', value: 'ca. 4–8 K', note: 'Durchfluss sicherstellen' },
+          { label: 'Anlagendruck kalt', value: '1,2–2,0 bar', note: 'je nach Anlagenhöhe' },
+          { label: 'Bus-/Steuerleitung', value: 'fest / durchgängig', note: 'Innen- zu Außengerät prüfen' }
+        ],
+        causes: [
+          'Zu geringer Volumenstrom (Schmutzfänger, geschlossene Kreise, Pumpenstufe)',
+          'Kommunikations-/Busleitung zwischen Innen- und Außengerät gestört (U4)',
+          'Sensor-/Ventil- oder Platinenstörung'
+        ],
+        steps: [
+          'Volumenstrom, Schmutzfänger und offene Heizkreise prüfen.',
+          'Verbindungsleitung zwischen Innen- und Außengerät auf festen Sitz prüfen.',
+          'Störung quittieren und Betriebswerte im Installateurmenü kontrollieren.'
+        ],
+        parts: ['Schmutzfänger', 'Umwälzpumpe / Durchflusssensor', 'Temperaturfühler / Busleitung']
+      },
+      {
+        manufacturer: 'Stiebel Eltron',
+        models: ['wpl', 'lwz', 'wpm', 'hpa'],
+        codes: ['E09', 'E14', 'W1004', 'H01'],
+        title: 'Volumenstrom / Hoch- & Niederdruck / Fühlerstörung (Stiebel Eltron)',
+        summary: 'Störmeldung an WPM / WPL / LWZ für Durchfluss, Druckbegrenzung oder Temperaturfühler.',
+        safety: 'Vor Arbeiten spannungsfrei schalten; Kältekreis-Sicherheitsregeln beachten.',
+        serviceHint: 'Fachmann-/Inbetriebnahme-Ebene am WPM / Bedienteil öffnen und Istwerte (Vor-/Rücklauf, Durchfluss, Drücke) auslesen.',
+        values: [
+          { label: 'Spreizung Heizkreis WP', value: 'ca. 4–8 K', note: 'Mindestvolumenstrom beachten' },
+          { label: 'Anlagendruck kalt', value: '1,2–2,0 bar', note: 'je nach Anlagenhöhe' },
+          { label: 'NTC-Fühler (25 °C)', value: 'ca. 10–12 kΩ', note: 'kennlinienabhängig' }
+        ],
+        causes: [
+          'Zu geringer Volumenstrom oder verschmutzter Schmutzfänger/Wärmetauscher',
+          'Druckbegrenzung (HD/ND) oder Fühler-/Kontaktfehler',
+          'Luft im Heizkreis oder Pumpenproblem'
+        ],
+        steps: [
+          'Volumenstrom, Schmutzfänger und Anlagendruck prüfen.',
+          'Istwerte und Fühler im Fachmannmenü kontrollieren.',
+          'Fehler quittieren und Probelauf überwachen.'
+        ],
+        parts: ['Schmutzfänger', 'Temperaturfühler', 'Umwälzpumpe / Druckwächter']
       }
     ];
 
@@ -962,7 +1065,6 @@
 
       const allEntries = [...customKb, ...BUILTIN_DEVICE_KB];
 
-      // 1. Exakter Treffer auf Hersteller + Code + (optional) Modell
       const exactMatch = allEntries.find(entry => {
         const entryMfg = (entry.manufacturer || '').trim().toLowerCase();
         const mfgOk = mfgNorm.includes(entryMfg) || entryMfg.includes(mfgNorm);
@@ -972,44 +1074,36 @@
         const modelOk = !mdlNorm || entryModels.length === 0 || entryModels.some(m => mdlNorm.includes(m) || m.includes(mdlNorm));
         return mfgOk && codeOk && modelOk;
       });
+      if (exactMatch) return { ...exactMatch, matchType: 'Gerätespezifisch' };
 
-      if (exactMatch) {
-        return { ...exactMatch, matchType: 'Gerätespezifisch' };
-      }
-
-      // 2. Treffer auf Hersteller + Code (Modell ggf. abweichend)
       const mfgCodeMatch = allEntries.find(entry => {
         const entryMfg = (entry.manufacturer || '').trim().toLowerCase();
         const mfgOk = mfgNorm.includes(entryMfg) || entryMfg.includes(mfgNorm);
         const entryCodes = (entry.codes || []).map(c => String(c).toUpperCase().replace(/[^A-Z0-9]/g, ''));
         return mfgOk && entryCodes.includes(codeCompact);
       });
+      if (mfgCodeMatch) return { ...mfgCodeMatch, matchType: 'Hersteller + Code' };
 
-      if (mfgCodeMatch) {
-        return { ...mfgCodeMatch, matchType: 'Hersteller + Code' };
-      }
-
-      // 3. Hersteller-Profil als gerätespezifische Start-Diagnose
       const dev = `${manufacturer}${model ? ' ' + model : ''}`;
       return {
         title: `${manufacturer} (${model || 'Gerät/Regelung'}) • Code ${codeNorm}`,
-        summary: `Noch kein fest hinterlegter Datensatz für ${dev} mit Code "${codeNorm}" – unten kannst du den Eintrag direkt mit euren genauen Messwerten speichern.`,
+        summary: `Noch kein fester Datensatz für ${dev} mit Code "${codeNorm}" – unten kannst du den Eintrag direkt mit euren Messwerten speichern.`,
         safety: 'Vor Arbeiten an Gas-, Elektro- oder Wasserführenden Komponenten spannungsfrei schalten bzw. absperren und Herstellervorgaben beachten.',
         serviceHint: BUILTIN_DEVICE_KB.find(e => e.manufacturer.toLowerCase() === mfgNorm)?.serviceHint ||
-          'Zugang zur Fachhandwerker- bzw. Serviceebene und Wartungsreset gemäß Bedienungs-/Fachhandwerkeranleitung des jeweiligen Geräts prüfen.',
+          'Zugang zur Fachhandwerker- bzw. Serviceebene und Wartungsreset gemäß Geräte-/Regelungsanleitung prüfen.',
         values: [
-          { label: 'Gas-Fließdruck Erdgas', value: '18–25 mbar', note: 'unter Last am Gerät prüfen' },
+          { label: 'Gas-Fließdruck Erdgas', value: '18–25 mbar', note: 'unter Last prüfen' },
           { label: 'Anlagendruck kalt', value: '1,2–2,0 bar', note: 'je nach Anlagenhöhe' },
-          { label: 'NTC / Fühler (25 °C)', value: 'ca. 10–12 kΩ', note: 'geräteabhängig prüfen' }
+          { label: 'NTC / Fühler (25 °C)', value: 'ca. 10–12 kΩ', note: 'geräteabhängig' }
         ],
         causes: [
-          `Gerätespezifische Störung "${codeNorm}" an ${dev} (ggf. genaues Sollwert-Datenblatt prüfen)`,
+          `Gerätespezifische Störung "${codeNorm}" an ${dev}`,
           'Kontakt-, Sensor- oder Aktorstörung im betroffenen Kreis'
         ],
         steps: [
-          `Genauen Fehlertext & Statuscode für "${codeNorm}" an ${dev} notieren und Fehlerhistorie auslesen.`,
-          'Relevante Sollwerte (Druck, Temperatur, Widerstand, Signal) am Gerät messen und mit Herstellerunterlagen vergleichen.',
-          'Ursache beheben, Funktion/Sicherheit prüfen und exakte Werte unten als eigenen Geräte-Eintrag speichern.'
+          `Genauen Fehlertext & Statuscode für "${codeNorm}" an ${dev} notieren.`,
+          'Relevante Sollwerte (Druck, Temperatur, Widerstand, Signal) am Gerät messen.',
+          'Ursache beheben und Werte unten als eigenen Geräte-Eintrag speichern.'
         ],
         parts: ['Fühler / Sensor', 'Stellantrieb / Pumpe', 'Gas-/Bauteil'],
         matchType: 'Hersteller-Profil'
@@ -1465,6 +1559,26 @@
     calcDtInput?.addEventListener('input', updateCalculators);
     calcMagHeight?.addEventListener('input', updateCalculators);
 
+    document.querySelectorAll('.quick-code-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mfg = btn.getAttribute('data-quick-mfg') || '';
+        const mdl = btn.getAttribute('data-quick-model') || '';
+        const cde = btn.getAttribute('data-quick-code') || '';
+        const hasOption = Array.from(inputManufacturer.options).some(o => o.value === mfg);
+        if (hasOption) {
+          inputManufacturer.value = mfg;
+          inputManufacturerCustom.classList.add('hidden');
+        } else {
+          inputManufacturer.value = 'Sonstiger';
+          inputManufacturerCustom.classList.remove('hidden');
+          inputManufacturerCustom.value = mfg;
+        }
+        inputModel.value = mdl;
+        inputCode.value = cde;
+        searchForm.requestSubmit();
+      });
+    });
+
     inputManufacturer.addEventListener('change', () => {
       if (inputManufacturer.value === 'Sonstiger') {
         inputManufacturerCustom.classList.remove('hidden');
@@ -1532,7 +1646,7 @@
         title: ttl,
         summary: `Eigener Geräte-Eintrag für ${mfg} ${mdl} (${cde}).`,
         safety: 'Vor Arbeiten an Gas-, Elektro- oder Wasserführenden Teilen spannungsfrei schalten bzw. absperren.',
-        serviceHint: 'Gemäß Geräte-/Regelungsanleitung in der Fachhandwerkerebene prüfen.',
+        serviceHint: 'Gemäß Geräte-/Regelungsanleitung in der Fachhandwerker- bzw. Serviceebene prüfen.',
         values: parsedVals,
         causes: [`Dokumentierter Befund für ${mfg} ${mdl} (${cde})`],
         steps: rawSteps,
